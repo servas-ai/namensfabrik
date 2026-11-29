@@ -313,7 +313,18 @@ body.prev #prevview{display:block}
 .login{max-width:300px;margin:6px auto;border:1px solid #e4e4e7;border-radius:14px;padding:20px;text-align:center}.login .b{font:800 24px Geist;letter-spacing:-.04em}.login .b i{font-style:normal;color:var(--ac)}.login small{display:block;color:#71717a;margin:4px 0 14px}.login .f{border:1px solid #e4e4e7;border-radius:8px;padding:8px;text-align:left;color:#a1a1aa;font-size:13px;margin-bottom:8px}.login .go{background:#18181b;color:#fff;border-radius:8px;padding:9px;font-weight:600;font-size:14px}
 .dm{display:grid;grid-template-columns:1fr auto auto;gap:6px 10px;font-size:13px;align-items:center}.dm .d{font:600 13px 'Geist Mono'}.dm .s.free{color:#16a34a}.dm .s.taken{color:#dc2626}.dm a{color:#2563eb;text-decoration:none;font-size:12px}
 </style>
-</head><body>
+<style id="wide">
+@media (min-width:1900px){
+ .pv-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .pv-grid .pv-card[style*="span 2"]{grid-column:span 1!important}.app{grid-template-columns:130px 1fr}
+ .app{height:380px}
+ .mt26,.mt26-top,.kpi26,.scn{max-width:none}
+}
+@media (min-width:2400px){
+ .pv-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.pv-grid .pv-card[style*="span 2"]{grid-column:span 2!important}.app{grid-template-columns:170px 1fr}
+ .wm1,.wm5,.wm6{font-size:42px}.wm2{font-size:40px}
+}
+</style></head><body>
 <div class="top">
  <div class="r">
   <div class="brand"><div class="logo"><i data-lucide="factory"></i></div>Namensfabrik</div><div class="tabs"><button class="on" data-tab="names"><i data-lucide="layout-grid"></i>Namen</button><button data-tab="fam"><i data-lucide="network"></i>Wortfamilien</button><button data-tab="arch"><i data-lucide="landmark"></i>Markenarchitektur</button><button data-tab="komp"><i data-lucide="compass"></i>Kompass</button><button data-tab="crea"><i data-lucide="sparkles"></i>Kreativ</button><button data-tab="test"><i data-lucide="award"></i>Marken-Test</button><button data-tab="prev"><i data-lucide="layout-template"></i>Vorschau</button></div>
