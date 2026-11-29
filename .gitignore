@@ -6,3 +6,12 @@ brand.json
 cdp*.txt
 cdps.txt
 *-sid.txt
+
+sess.json
+sess.err
+sid.txt
+nc.mjs
+ncget.mjs
+nc-prices.json
+.mcp-token
+tunnel.log

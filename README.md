@@ -42,6 +42,26 @@ Jeder Name bekommt einen Rang in **Dachmarke DACH · International · Rechtssich
 
 ![Markenarchitektur](docs/screenshots/markenarchitektur.png)
 
+
+### Vorschau – Name eingeben, Marke sehen
+
+Schriftzug in 6 Stilen, alle Produkte als **Dachmarke + verständlicher deutscher Name** (Buchhaltung, Mail, Zugang …), App-Mockup, Login (AccessOne) und Domains mit **günstigstem Anbieter + Preis + Link** (Porkbun, Namecheap; Links zu Cloudflare, Spaceship, INWX).
+
+![Vorschau](docs/screenshots/vorschau.png)
+
+## MCP-Server (Suite · Macro · OpenUI)
+
+`server/mcp.mjs` – Streamable HTTP auf `:8091/mcp`, Login per Bearer-Token: mit `ACCESSONE_ISSUER` wird das Token gegen AccessOne/ZITADEL (`/oidc/v1/userinfo`) geprüft, sonst `MCP_TOKEN`.
+
+| Tool | Zweck |
+|---|---|
+| `status` | Crawler-Status |
+| `domains_check` | Domains live + Anbieter/Preise |
+| `brand_test` | Marke, Firmen, 48 Socials je Name |
+| `ranking` | Bestenliste nach Szenario/Muster |
+| `names_list` / `names_add` / `names_remove` | Katalog **live bearbeiten** (Website wird neu gebaut) |
+| `shortlist_get` / `shortlist_set` | gemeinsame Shortlist mit Notiz |
+
 ---
 
 ## Architektur
