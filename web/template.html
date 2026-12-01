@@ -59,6 +59,8 @@ details summary{list-style:none;cursor:pointer}
 .dl{flex:1;overflow:auto;padding:6px 10px}
 .drow{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:5px}
 .drow:hover{background:#fff}
+.alts{display:flex;flex-wrap:wrap;gap:3px;margin:3px 0}.alts span{font-size:10.5px;padding:0 6px;border:1px solid #e4e4e7;border-radius:999px;color:#71717a;background:#fafafa}
+.dl{color:inherit;text-decoration:none;cursor:pointer}.dl:hover{text-decoration:underline;color:#2563eb}.dl.tl{opacity:.45;display:inline-flex;vertical-align:middle;margin-left:4px}.dl.tl:hover{opacity:1}.dl.tl i{width:12px;height:12px}
 .drow .d{font:500 12px "Geist Mono"}.drow .d b{font-weight:600;color:var(--fg)}
 .drow.t2 .d{color:#a1a1aa;text-decoration:line-through}
 .st{font-size:10.5px;padding:0 5px;border-radius:3px}.st.f{background:var(--okbg);color:var(--ok)}.st.t{background:var(--mu);color:#a1a1aa}.st.c{color:var(--mf)}
@@ -330,7 +332,7 @@ body.prev #prevview{display:block}
   <div class="brand"><div class="logo"><i data-lucide="factory"></i></div>Namensfabrik</div><div class="tabs"><button class="on" data-tab="names"><i data-lucide="layout-grid"></i>Namen</button><button data-tab="fam"><i data-lucide="network"></i>Wortfamilien</button><button data-tab="arch"><i data-lucide="landmark"></i>Markenarchitektur</button><button data-tab="komp"><i data-lucide="compass"></i>Kompass</button><button data-tab="crea"><i data-lucide="sparkles"></i>Kreativ</button><button data-tab="test"><i data-lucide="award"></i>Marken-Test</button><button data-tab="prev"><i data-lucide="layout-template"></i>Vorschau</button></div>
   <label class="inp"><i data-lucide="search"></i><input id="q" placeholder="Filtern · eigenes Wort + Enter"></label>
   <div class="seg" id="prod"></div>
-  <div class="stats"><span id="pt"></span><span class="pb"><i id="pbi"></i></span><span><b id="sN">0</b> Namen</span></div>
+  <div class="stats"><span id="pt"></span><span class="pb"><i id="pbi"></i></span><span><span id="vN" style="margin-right:8px;color:#16a34a;font-size:11px"></span><b id="sN">0</b> Namen</span></div>
  </div>
  <div class="r"><span class="lbl"><i data-lucide="book-a"></i>Wortquellen</span><div class="seg" id="srcs"></div><span class="lbl" style="margin-left:6px">Mehrfachauswahl möglich</span></div>
  <div class="r"><div id="presets" style="display:flex;gap:4px;flex-wrap:wrap"></div>
@@ -342,7 +344,7 @@ body.prev #prevview{display:block}
  </details>
 </div>
 <div id="famview"><div class="fbar"><span class="lbl"><i data-lucide="layers"></i>Strategie</span><div class="seg" id="fstrat"></div><span class="lbl" style="margin-left:8px"><i data-lucide="info"></i>Fintaro bleibt fest · Grafik: Mitte = Dachmarke, Punkte = Produkte, Farbe = Note, Ring = Domain .ai/.com frei</span></div><div class="fams" id="fams"></div></div>
-<div id="archview"><div class="abar"><span class="lbl"><i data-lucide="crown"></i>Dachmarke</span><input id="aroot" value="Via"><span class="lbl" style="margin-left:6px"><i data-lucide="badge"></i>Untermarke / Lizenz</span><div class="seg" id="apre"></div><span class="lbl" style="margin-left:6px"><i data-lucide="type"></i>Benennung</span><div class="seg" id="amode"></div></div><div class="abar"><span class="lbl"><i data-lucide="git-fork"></i>Architektur-Variante</span><div class="seg" id="avar"></div><span class="lbl" id="avarinfo" style="margin-left:6px"></span><span class="lbl" style="margin-left:auto"><span class="mcb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 10.014v6.801a.75.75 0 0 0 .225.513l2.742 2.644 2.002-.8v-7.099l-2.97-2.859z"/><path d="M4.078 4.8v5.786l1.36 1.309v1.313L12.481 20l2.002-.8-.001-7.1L6.078 4z"/><path d="M13.594 4.8v5.786l1.36 1.311-.013 1.3L22 20 24 19.2V12.42a.75.75 0 0 0-.225-.533L15.595 4z"/></svg></span>= von Macro abgedeckt · lila = echte Macro-Task-Quote · Fertig/Stabil intern eintragen</span><span class="rleg" style="margin-left:10px"><span><i data-lucide="pencil" style="color:#16a34a;width:11px"></i>bearbeiten</span><span><i data-lucide="eye" style="color:#2563eb;width:11px"></i>nur ansehen</span><span><i data-lucide="link" style="color:#a855f7;width:11px"></i>angebunden</span></span></div><div id="arch"></div></div>
+<div id="archview"><div class="abar"><span class="lbl"><i data-lucide="crown"></i>Dachmarke</span><input id="aroot" value="Via"><span class="lbl" style="margin-left:6px"><i data-lucide="badge"></i>Untermarke / Lizenz</span><div class="seg" id="apre"></div><span class="lbl" style="margin-left:6px"><i data-lucide="type"></i>Benennung</span><div class="seg" id="amode"></div><span class="lbl" style="margin-left:6px"><i data-lucide="languages"></i>Sprache</span><div class="seg" id="alang"></div></div><div class="abar" id="aroots" style="flex-wrap:wrap;gap:4px"></div><div class="abar"><span class="lbl"><i data-lucide="git-fork"></i>Architektur-Variante</span><div class="seg" id="avar"></div><span class="lbl" id="avarinfo" style="margin-left:6px"></span><span class="lbl" style="margin-left:auto"><span class="mcb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 10.014v6.801a.75.75 0 0 0 .225.513l2.742 2.644 2.002-.8v-7.099l-2.97-2.859z"/><path d="M4.078 4.8v5.786l1.36 1.309v1.313L12.481 20l2.002-.8-.001-7.1L6.078 4z"/><path d="M13.594 4.8v5.786l1.36 1.311-.013 1.3L22 20 24 19.2V12.42a.75.75 0 0 0-.225-.533L15.595 4z"/></svg></span>= von Macro abgedeckt · lila = echte Macro-Task-Quote · Fertig/Stabil intern eintragen</span><span class="rleg" style="margin-left:10px"><span><i data-lucide="pencil" style="color:#16a34a;width:11px"></i>bearbeiten</span><span><i data-lucide="eye" style="color:#2563eb;width:11px"></i>nur ansehen</span><span><i data-lucide="link" style="color:#a855f7;width:11px"></i>angebunden</span></span></div><div id="arch"></div></div>
 <div id="kompview"><div class="kp"><div class="kmap"><svg id="ksvg" viewBox="0 0 600 600"></svg><div class="khint">Punkt ziehen oder klicken · Richtung wählen</div></div>
 <div class="kside"><div id="kradar"></div><div class="kfil"><label><input type="checkbox" id="kffree">nur mit freier .ai/.com</label><label>max. Länge <input type="range" id="kflen" min="4" max="12"><b id="kflv"></b></label></div><div class="ttl"><i class="ph ph-compass"></i>Passende Dachnamen · <span id="kdir"></span></div><div id="klist"></div><div id="ksuite"></div></div></div></div>
 <div id="prevview"></div><div id="testview"></div><div id="creaview"></div>
@@ -352,6 +354,8 @@ body.prev #prevview{display:block}
 <div class="pop" id="pop"></div>
 <script>
 const BASE=__NAMES__;
+const AO=__AO__;const AOS=new Set(AO);
+const AEL=__AE__.map(l=>l.split('|'));const AEN=AEL.map(x=>x[0]);const AES=new Set(AEN);const FLM=new Map(AEL.filter(x=>x[1]).map(x=>[x[0],x[1]]));
 // Wortbausteine: [lucide-icon, Bedeutung, Richtung]
 const MO={key:['key-round','Schlüssel','sec'],lock:['lock','Schloss','sec'],pass:['ticket','Pass','sec'],gate:['door-open','Tor','conn'],door:['door-closed','Tür','conn'],ward:['shield','Wache','sec'],guard:['shield-check','Wächter','sec'],trust:['handshake','Vertrauen','sec'],vault:['vault','Tresor','sec'],fort:['castle','Festung','sec'],keep:['castle','Bergfried','sec'],safe:['lock-keyhole','Safe','sec'],shield:['shield','Schild','sec'],burg:['castle','Burg','sec'],id:['id-card','Identität','sec'],
 port:['anchor','Hafen','conn'],link:['link','Verbindung','conn'],hub:['network','Knoten','conn'],bridge:['git-merge','Brücke','conn'],mesh:['share-2','Netz','conn'],node:['circle-dot','Knoten','conn'],wire:['cable','Leitung','conn'],plug:['plug','Stecker','conn'],adapter:['plug-zap','Adapter','conn'],socket:['plug-2','Steckdose','conn'],span:['move-horizontal','Spanne','conn'],via:['route','über','conn'],connect:['link-2','verbinden','conn'],
@@ -361,16 +365,20 @@ one:['circle','eins/alle','all'],omni:['infinity','alles','all'],uni:['infinity'
 fin:['landmark','Finanz','fin'],cash:['banknote','Geld','fin'],mint:['coins','Münze','fin'],ledger:['book-open','Hauptbuch','fin'],pay:['credit-card','Zahlung','fin'],fund:['piggy-bank','Fonds','fin'],coin:['coins','Münze','fin'],wise:['lightbulb','klug','all'],
 app:['app-window','App','kit'],nova:['sparkles','neu','all'],beam:['zap','Strahl','conn'],point:['map-pin','Punkt','all'],arc:['rainbow','Bogen','conn'],stein:['gem','Stein','sec'],tor:['door-open','Tor','conn'],tools:['wrench','Werkzeuge','kit'],cloud:['cloud','Cloud','kit'],
  kraft:['zap','Kraft','kit'],bau:['hard-hat','Bau','kit'],kern:['atom','Kern','kit'],zug:['train-front','Zug','flow'],weg:['signpost','Weg','flow'],mark:['flag','Mark','all'],bund:['link-2','Bund','conn'],ring:['circle-dashed','Ring','conn'],stern:['star','Stern','all'],berg:['mountain','Berg','sec'],feld:['grid-3x3','Feld','all'],quell:['droplet','Quelle','flow'],hafen:['anchor','Hafen','conn'],wacht:['eye','Wacht','sec'],schutz:['shield','Schutz','sec'],pipe:['git-commit-horizontal','Leitung','flow'],relay:['radio-tower','Staffel','flow'],pass:['ticket','Pass','sec'],login:['log-in','Login','sec'],sign:['pen-line','Signatur','sec'],hand:['hand','Hand','flow'],drive:['car-front','Antrieb','flow'],desk:['monitor','Arbeitsplatz','kit'],web:['globe','Web','conn'],surf:['waves','surfen','conn'],tab:['panel-top','Tab','conn'],screen:['monitor-play','Bildschirm','kit'],live:['radio','live','all'],cast:['cast','Übertragung','conn'],vm:['server','VM','kit'],pc:['laptop','PC','kit'],agent:['bot','Agent','flow'],cloud:['cloud','Cloud','kit'],node:['circle-dot','Knoten','conn']};
+Object.assign(MO,{iron:['hammer','Eisen','sec'],steel:['shield','Stahl','sec'],stone:['gem','Stein','sec'],oak:['tree-deciduous','Eiche','sec'],onyx:['gem','Onyx','sec'],cobalt:['gem','Kobalt','sec'],titan:['mountain','Titan','sec'],atlas:['globe','Atlas','all'],north:['compass','Norden','all'],summit:['mountain','Gipfel','all'],crest:['flag','Wappen','sec'],anchor:['anchor','Anker','sec'],harbor:['anchor','Hafen','conn'],haven:['anchor','Zuflucht','sec'],bright:['sun','hell','all'],true:['badge-check','wahr','sec'],clear:['eye','klar','sec'],sure:['check','sicher','sec'],prime:['star','erstklassig','all'],noble:['crown','edel','all'],crown:['crown','Krone','all'],royal:['crown','königlich','all'],sterling:['gem','Sterling','all'],slate:['layers','Schiefer','sec'],flint:['flame','Feuerstein','sec'],basalt:['mountain','Basalt','sec'],granite:['mountain','Granit','sec'],ridge:['mountain','Grat','all'],solid:['box','solide','sec'],steady:['anchor','beständig','sec'],sound:['check','solide','sec'],firm:['check','fest','sec'],blue:['circle','Blau','all'],red:['circle','Rot','all'],silver:['gem','Silber','all'],gold:['coins','Gold','all'],amber:['gem','Bernstein','all'],ivory:['gem','Elfenbein','all'],ebony:['gem','Ebenholz','all'],cedar:['tree-pine','Zeder','sec'],pine:['tree-pine','Kiefer','sec'],birch:['tree-deciduous','Birke','sec'],maple:['leaf','Ahorn','sec'],raven:['bird','Rabe','sec'],falcon:['bird','Falke','sec'],eagle:['bird','Adler','sec'],wolf:['paw-print','Wolf','sec'],lion:['paw-print','Löwe','sec'],fox:['paw-print','Fuchs','sec'],owl:['bird','Eule','sec'],hawk:['bird','Habicht','sec'],
+hold:['castle','Halt','sec'],bolt:['zap','Riegel','sec'],seal:['stamp','Siegel','sec'],bond:['link','Bund','conn'],wall:['brick-wall','Mauer','sec'],tower:['castle','Turm','sec'],arch:['landmark','Bogen','conn'],
+verify:['badge-check','prüfen','sec'],proof:['file-check','Beweis','sec'],secure:['lock','sicher','sec'],open:['door-open','offen','conn'],enter:['log-in','eintreten','conn'],allow:['check','erlauben','sec'],grant:['key-round','gewähren','sec'],admit:['door-open','einlassen','conn'],access:['plug-zap','Zugang','conn'],entry:['door-open','Eingang','conn'],latch:['lock','Riegel','sec'],hinge:['door-closed','Angel','conn'],beacon:['radio-tower','Leuchtfeuer','conn'],sentry:['eye','Posten','sec'],sentinel:['eye','Wächter','sec'],warden:['shield-check','Wärter','sec'],keeper:['key-round','Hüter','sec'],steward:['user-check','Verwalter','sec'],bastion:['castle','Bastion','sec'],citadel:['castle','Zitadelle','sec'],aegis:['shield','Schild','sec'],argus:['eye','Argus','sec'],vigil:['eye','Wache','sec'],
+systems:['server','Systeme','kit'],zero:['circle','null','sec'],hex:['hexagon','Hex','kit'],quant:['atom','Quant','all'],node:['circle-dot','Knoten','conn'],orbit:['orbit','Umlauf','all']});
 const DEW=['kraft','bau','kern','zug','weg','mark','bund','ring','stern','berg','feld','quell','hafen','wacht','burg','hof','haus','stein','werk','tor'];
 const MK=Object.keys(MO).sort((a,b)=>b.length-a.length);
 function mean(n){const parts=[];let i=0,unk=0;while(i<n.length){const k=MK.find(k=>n.startsWith(k,i));if(k){parts.push(k);i+=k.length}else{unk++;i++}}return{parts,unk}}
 const HEADS=['pipe','sign','login','kraft','bau','kern','stern','berg','quell','mark','key','lock','pass','gate','door','ward','trust','vault','fort','keep','safe','port','link','hub','bridge','mesh','node','plug','span','sync','flow','loop','pilot','relay','route','path','task','forge','kit','block','craft','stack','dock','core','deck','omni','uni','orbit','fin','cash','mint','pay','fund','coin','beam','arc','nova','via'];
 const TAILS=['pipe','relay','drive','hand','kraft','werk','bau','kern','zug','weg','mark','bund','ring','berg','feld','hafen','wacht','hub','gate','port','link','way','nest','deck','point','stack','dock','mint','pilot','forge','flow','run','kit','box','works','one','zone','hof','haus','burg','keep','ward','guard','vault','core','path','loop','via','id','app','team','fort','span','arc','space','tools','cloud','plug','door','pass','key','lock','bridge','wise'];
 const GEN=[];for(const h of HEADS)for(const t of TAILS)if(h!==t&&MO[h][1]!==MO[t][1])GEN.push(h+t);
-let NAMES=[...new Set([...BASE,...GEN])].filter(n=>n.length>=4&&n.length<=13&&!/[^aeiouy]{4}/.test(n)&&!/sch|tz.*tz/.test(n));
-const src=n=>BASE.includes(n)?'chat':mean(n).parts.some(k=>DEW.includes(k))?'de':mean(n).unk>1?'art':'en';
-const SRC=[['en','Englische Bausteine','languages'],['de','Deutsch, EN-sprechbar','castle'],['chat','Aus dem Chat','history'],['art','Kunstwörter','sparkles']];
-let SRCS=new Set(JSON.parse(localStorage.getItem('src10')||'["en","de","chat","art"]'));
+let NAMES=[...new Set([...AEN,...AO,...BASE,...GEN])].filter(n=>AES.has(n)||AOS.has(n)||(n.length>=4&&n.length<=13&&!/[^aeiouy]{4}/.test(n)&&!/sch|tz.*tz/.test(n)));
+const src=n=>AES.has(n)?'ae':AOS.has(n)?'ao':BASE.includes(n)?'chat':mean(n).parts.some(k=>DEW.includes(k))?'de':mean(n).unk>1?'art':'en';
+const SRC=[['ae','AccessOne · Englisch','sparkles'],['ao','AccessOne · Mix','key-round'],['en','Englische Bausteine','languages'],['de','Deutsch, EN-sprechbar','castle'],['chat','Aus dem Chat','history'],['art','Kunstwörter','sparkles']];
+let SRCS=new Set(JSON.parse(localStorage.getItem('src12')||'["ae"]'));
 let PRODS=new Set(JSON.parse(localStorage.getItem('prods10')||'["umbrella","access"]'));
 // echte Endungen (ccTLDs fix, Rest nur wenn Porkbun sie verkauft)
 const CC=['at','de','ch','li','eu','io','ai','co','me','is','to','in','it','us','sh','so','gg','id'];
@@ -385,10 +393,14 @@ const PRODUCTS=[
 ];
 let PROD=localStorage.getItem('prod8')||'umbrella';
 const CATS=[{k:'sinn',l:'Sinn',i:'brain',c:'var(--c-sinn)'},{k:'de',l:'Klang DE',i:'mic',c:'var(--c-de)'},{k:'en',l:'Klang EN',i:'globe',c:'var(--c-en)'},{k:'dom',l:'Domain',i:'at-sign',c:'var(--c-dom)'},{k:'fam',l:'Familie',i:'boxes',c:'var(--c-fam)'},{k:'uni',l:'Unique',i:'fingerprint',c:'var(--c-uni)'}];
-const ST=new Map();let PR={},SORT='grade',SEL=null,FAV=JSON.parse(localStorage.getItem('fav8')||'[]');
+const VT=new Set(['ai','com','one','io','app','dev','cloud','link','zone','run','team','works','tools','systems','tech','net','pro','co','sh','network','digital','space','finance','money','pay','work','page','ink']);
+const ST=new Map();const VF=new Map();let VPEND=new Set(),VBUSY=false;let PR={},SORT='grade',SEL=null,FAV=JSON.parse(localStorage.getItem('fav8')||'[]');
+const NC=d=>'https://www.namecheap.com/domains/registration/results/?domain='+encodeURIComponent(d);const TLL=t=>'https://tld-list.com/tld/'+t;
+const dlk=(d,t,inner)=>`<a class="dl" href="${NC(d)}" target="_blank" rel="noopener" title="Live bei Namecheap öffnen: echter Preis + frei/vergeben">${inner}</a>`;
+const tll=t=>`<a class="dl tl" href="${TLL(t)}" target="_blank" rel="noopener" title="Preisvergleich .${t} bei tld-list.com"><i data-lucide="chart-no-axes-column"></i></a>`;
 const $=id=>document.getElementById(id);const free=d=>ST.get(d)==='free';
 // echte Wortgrenzen-Domain: letzter Baustein == Endung, Rest vollständig erklärt
-function flows(n){const m=mean(n);if(m.unk||m.parts.length<2)return[];const last=m.parts.at(-1);if(!UTLD.includes(last))return[];return[{d:n.slice(0,-last.length)+'.'+last,t:last}]}
+function flows(n){const ft=FLM.get(n);if(ft&&UTLD.includes(ft))return[{d:n.slice(0,-ft.length)+'.'+ft,t:ft}];const m=mean(n);if(m.unk||m.parts.length<2)return[];const last=m.parts.at(-1);if(!UTLD.includes(last))return[];return[{d:n.slice(0,-last.length)+'.'+last,t:last}]}
 function score(n,pk){if(!pk){const ks=[...PRODS];if(ks.length>1){const r=ks.map(k=>score(n,k));const cs={};for(const c of CATS)cs[c.k]=r.reduce((a,x)=>a+x.cs[c.k],0)/r.length;const avg=r.reduce((a,x)=>a+x.avg,0)/r.length;return{cs,avg,grade:r.reduce((a,x)=>a+x.grade,0)/r.length,fl:r[0].fl}}pk=ks[0]||'umbrella'}const p=PRODUCTS.find(x=>x.k===pk);const m=mean(n);const dirs=m.parts.map(k=>(MO[k]||[])[2]);
  const fit=dirs.filter(d=>p.dirs.includes(d)).length;
  const tri=pk==='access'?new Set(dirs.filter(d=>['sec','conn','flow'].includes(d))).size:0;
@@ -405,6 +417,8 @@ function score(n,pk){if(!pk){const ks=[...PRODS];if(ks.length>1){const r=ks.map(
 const gcol=g=>g<=1.5?'#15803d':g<=2.2?'#65a30d':g<=3?'#ca8a04':g<=3.8?'#ea580c':'#dc2626';
 const gtxt=g=>g.toFixed(1).replace('.',',');
 const TAGS=[
+ {k:'reg',i:'shield-check',l:'Wirklich registrierbar',fn:n=>bestDom(n).some(x=>VT.has(x.t)&&okp(x.t)&&VF.get(x.d)!=='reg')},
+ {k:'vok',i:'badge-check',l:'RDAP geprüft frei',fn:n=>bestDom(n).some(x=>VT.has(x.t)&&okp(x.t)&&VF.get(x.d)==='ok')},
  {k:'sense',i:'brain',l:'Erklärt sich',fn:n=>{const m=mean(n);return m.parts.length>=2&&m.unk===0}},
  {k:'flow',i:'wand-sparkles',l:'Domain fließt',fn:n=>flows(n).some(h=>free(h.d))},
  {k:'comf',i:'badge-check',l:'.com frei',fn:n=>free(n+'.com')},
@@ -419,8 +433,8 @@ const TAGS=[
  {k:'german',i:'castle',l:'Deutscher Teil',fn:n=>/burg|hof|haus|stein|werk|tor/.test(n)},
  {k:'chat',i:'history',l:'Aus Chat',fn:n=>BASE.includes(n)},
  {k:'g2',i:'award',l:'Note ≤ 2,0',fn:n=>score(n).grade<=2}];
-const PRESETS=[{k:'p1',l:'Beste Note',i:'award',set:{sense:1}},{k:'p2',l:'Domain fließt',i:'wand-sparkles',set:{flow:1}},{k:'p3',l:'DACH zuerst',i:'map',set:{dach:1,sense:1}},{k:'p4',l:'.com frei',i:'badge-check',set:{comf:1}},{k:'p5',l:'Kurz ≤7',i:'ruler',set:{s7:1,sense:1}},{k:'p6',l:'Ohne Deutsch-Teil',i:'globe',set:{german:-1,sense:1}},{k:'p0',l:'Alles',i:'rotate-ccw',set:{}}];
-let TS=JSON.parse(localStorage.getItem('ts8')||'{"sense":1}'),PRESET=localStorage.getItem('pre8')||'p1';
+const PRESETS=[{k:'p7',l:'Registrierbar',i:'shield-check',set:{reg:1}},{k:'p8',l:'Geprüft frei',i:'badge-check',set:{vok:1}},{k:'p1',l:'Beste Note',i:'award',set:{sense:1}},{k:'p2',l:'Domain fließt',i:'wand-sparkles',set:{flow:1}},{k:'p3',l:'DACH zuerst',i:'map',set:{dach:1,sense:1}},{k:'p4',l:'.com frei',i:'badge-check',set:{comf:1}},{k:'p5',l:'Kurz ≤7',i:'ruler',set:{s7:1,sense:1}},{k:'p6',l:'Ohne Deutsch-Teil',i:'globe',set:{german:-1,sense:1}},{k:'p0',l:'Alles',i:'rotate-ccw',set:{}}];
+let TS=JSON.parse(localStorage.getItem('ts10')||'{"reg":1}'),PRESET=localStorage.getItem('pre10')||'p7';
 
 const okp=t=>PR[t]&&PR[t].reg!=null&&PR[t].renew!=null&&isFinite(PR[t].reg);
 const tot=t=>okp(t)?PR[t].reg+PR[t].renew:null;
@@ -450,13 +464,19 @@ function list(){const q=$('q').value.trim().toLowerCase();
  else if(SORT==='len')a.sort((x,y)=>x.length-y.length||S.get(x).grade-S.get(y).grade);else a.sort();
  return[a,S]}
 function bestDom(n){const fl=flows(n).filter(h=>free(h.d)).map(h=>({d:h.d,t:h.t,fl:1}));const f=UTLD.filter(t=>free(n+'.'+t)).sort((a,b)=>(TW[b]||2)-(TW[a]||2)).map(t=>({d:n+'.'+t,t}));return[...fl,...f]}
-let LIM=1000;
+let LIM=1500;
+async function verifyList(names){const ds=[];for(const n of names){const c=bestDom(n).filter(x=>VT.has(x.t)&&okp(x.t)&&!VF.has(x.d));for(const x of c.slice(0,2))ds.push(x.d)}
+ for(const d of ds)VPEND.add(d);if(VBUSY)return;VBUSY=true;let flip=0;
+ while(VPEND.size){const b=[...VPEND].slice(0,120);b.forEach(d=>VPEND.delete(d));try{const r=await(await fetch('/api/verify',{method:'POST',body:JSON.stringify({domains:b})})).json();for(const[d,v]of Object.entries(r)){if(v){VF.set(d,v);if(v==='reg'){ST.set(d,'taken');flip++}}}}catch{}}
+ VBUSY=false;if(flip)render();else paintV()}
+function paintV(){const n=document.querySelectorAll('#grid .t').length;$('vN')&&($('vN').textContent=[...VF.values()].filter(v=>v==='ok').length+' geprüft frei · '+[...VF.values()].filter(v=>v==='reg').length+' doch vergeben')}
+
 function render(){const[a,S]=list();const sh=a.slice(0,LIM);
  $('grid').innerHTML=sh.map(n=>{const s=S.get(n),m=mean(n),bd=bestDom(n);const known=['ai','com','at','de'].some(t=>ST.has(n+'.'+t));
   return `<div class="t ${SEL===n?'sel':''}" data-n="${n}"><div class="h"><span class="n">${n}</span><span class="mi">${m.parts.slice(0,3).map(k=>`<i data-lucide="${(MO[k]||[])[0]}"></i>`).join('')}</span><span class="gr" style="background:${gcol(s.grade)}">${gtxt(s.grade)}</span></div>
   <div class="mn">${m.parts.length?m.parts.map(k=>`<span class="mw"><i data-lucide="${(MO[k]||[])[0]}"></i>${(MO[k]||[])[1]}</span>`).join(' <em>+</em> ')+(m.unk>1?' <em>+ Kunst</em>':''):'<em>Kunstwort</em>'}</div><div class="bars">${CATS.map(c=>`<i title="${c.l} ${Math.round(s.cs[c.k])}"><b style="width:${s.cs[c.k]}%;background:${c.c}"></b></i>`).join('')}</div>
-  <div class="dm ${bd.length?'':'no'}">${bd.length?(bd[0].fl?`<span class="fl">${bd[0].d}</span>`:bd[0].d)+`<span class="x">${bd.length>1?'+'+(bd.length-1):''}</span>`:(known?'nichts frei':'prüfe …')}</div></div>`}).join('')+(a.length>LIM?`<button class="chip" id="more" style="grid-column:1/-1;justify-content:center">+${a.length-LIM} weitere</button>`:'');
- lucide.createIcons();$('sN').textContent=a.length;
+  <div class="dm ${bd.length?'':'no'}">${bd.length?(VF.get(bd[0].d)==='ok'?'<span title="RDAP bestätigt: wirklich frei" style="color:#16a34a">✓ </span>':'')+(bd[0].fl?`<span class="fl">${bd[0].d}</span>`:bd[0].d)+`<span class="x">${bd.length>1?'+'+(bd.length-1):''}</span>`:(known?'nichts frei':'prüfe …')}</div></div>`}).join('')+(a.length>LIM?`<button class="chip" id="more" style="grid-column:1/-1;justify-content:center">+${a.length-LIM} weitere</button>`:'');
+ lucide.createIcons();$('sN').textContent=a.length;verifyList(a.slice(0,LIM));
  queue(sh.flatMap(n=>[...['com','at','de','io','one','app','id','eu','ch','ai'],...TL].map(t=>n+'.'+t).concat(flows(n).map(h=>h.d))).filter(d=>!ST.has(d)))}
 function fam(n){const N=n[0].toUpperCase()+n.slice(1);return{main:N,mods:[['plug-zap',N+' Access'],['workflow',N+' Flows'],['landmark','Fintaro · by '+N],['file-text',N+' Docs'],['messages-square',N+' Talk'],['bot',N+' Agents']],partners:[['Kira',N],['Serviceware',N]]}}
 function detail(){if(!SEL)return;const n=SEL,s=score(n),m=mean(n),f=fam(n);const pr=t=>okp(t)?'$'+Math.round(PR[t].reg+PR[t].renew)+'/2J':'';
@@ -465,7 +485,7 @@ function detail(){if(!SEL)return;const n=SEL,s=score(n),m=mean(n),f=fam(n);const
  <div class="cats">${CATS.map(c=>`<div class="cat"><div class="k"><i data-lucide="${c.i}"></i>${c.l}<b>${Math.round(s.cs[c.k])}</b></div><div class="bar"><i style="width:${s.cs[c.k]}%;background:${c.c}"></i></div></div>`).join('')}</div>
  <div class="fam"><div class="ttl"><i data-lucide="boxes"></i>Produktfamilie</div><div class="lg"><span class="lk main"><b>${f.main}</b></span>${f.mods.map(([i,l])=>`<span class="lk"><i data-lucide="${i}"></i>${l}</span>`).join('')}</div>
   <div class="ttl" style="margin-top:8px"><i data-lucide="git-branch"></i>Module als Subdomain</div>${subs(n)}<div class="ttl" style="margin-top:8px"><i data-lucide="badge"></i>Lizenz-Untermarken</div><div class="lg">${f.partners.map(([p,N])=>`<span class="lk">${p} <b>${N}</b></span>`).join('')}</div></div>
- <div class="dl"><div class="ttl"><i data-lucide="globe"></i>Alle ${rows.length} Endungen · ${rows.filter(r=>r.s==='free').length} frei · ${rows.filter(r=>!r.s).length} prüfe</div><div class="ptleg"><span class="price pt1">&lt;$25</span><span class="price pt2">&lt;$60</span><span class="price pt3">&lt;$150</span><span class="price pt4">teuer</span><span>= 2 Jahre</span></div>${rows.slice(0,400).map(r=>`<div class="drow ${r.s==='taken'?'t2':''}">${r.fl?'<i data-lucide="wand-sparkles" style="color:#b45309"></i>':r.s==='free'?'<i data-lucide="circle-check" style="color:#16a34a"></i>':r.s?'<i data-lucide="circle-x" style="color:#d4d4d8"></i>':'<i data-lucide="loader" style="color:#d4d4d8"></i>'}<span class="d">${r.d}</span><span class="p">${ptag(r.t)}</span>${r.s==='free'?`<button class="${FAV.includes(r.d)?'on':''}" data-fav="${r.d}"><i data-lucide="star"></i></button>`:'<span style="width:13px"></span>'}</div>`).join('')}${rows.length>400?`<div class="lbl" style="padding:6px">+${rows.length-400} weitere (meist vergeben/teuer)</div>`:''}</div>`;
+ <div class="dl"><div class="ttl"><i data-lucide="globe"></i>Alle ${rows.length} Endungen · ${rows.filter(r=>r.s==='free').length} frei · ${rows.filter(r=>!r.s).length} prüfe</div><div class="ptleg"><span class="price pt1">&lt;$25</span><span class="price pt2">&lt;$60</span><span class="price pt3">&lt;$150</span><span class="price pt4">teuer</span><span>= 2 Jahre</span></div>${rows.slice(0,400).map(r=>`<div class="drow ${r.s==='taken'?'t2':''}">${r.fl?'<i data-lucide="wand-sparkles" style="color:#b45309"></i>':r.s==='free'?'<i data-lucide="circle-check" style="color:#16a34a"></i>':r.s?'<i data-lucide="circle-x" style="color:#d4d4d8"></i>':'<i data-lucide="loader" style="color:#d4d4d8"></i>'}<span class="d">${dlk(r.d,r.t,r.d)}</span><span class="p">${ptag(r.t)}${tll(r.t)}</span>${r.s==='free'?`<button class="${FAV.includes(r.d)?'on':''}" data-fav="${r.d}"><i data-lucide="star"></i></button>`:'<span style="width:13px"></span>'}</div>`).join('')}${rows.length>400?`<div class="lbl" style="padding:6px">+${rows.length-400} weitere (meist vergeben/teuer)</div>`:''}</div>`;
  lucide.createIcons();queue(rows.filter(r=>!r.s).map(r=>r.d))}
 function favs(){$('fc').textContent=FAV.length;$('favs').innerHTML=FAV.map(d=>`<span class="fb" data-rm="${d}">${d} ×</span>`).join('');localStorage.setItem('fav8',JSON.stringify(FAV))}
 let pend=new Set(),busy=false,rt;function queue(l){l.forEach(d=>pend.add(d));if(!busy)pump()}
@@ -483,7 +503,7 @@ function renderPop(el){const n=el.dataset.n,s=score(n),m=mean(n),f=fam(n);
  const all=[...flows(n).map(h=>({d:h.d,t:h.t,fl:1})),...[...new Set([...UTLD,...ALLT])].map(t=>({d:n+'.'+t,t}))].map(r=>({...r,s:ST.get(r.d)}));
  const fr=all.filter(r=>r.s==='free').sort((a,b)=>(b.fl||0)-(a.fl||0)||(TW[b.t]||0)-(TW[a.t]||0)||(tot(a.t)??999)-(tot(b.t)??999));
  const tk=all.filter(r=>r.s==='taken').sort((a,b)=>(TW[b.t]||0)-(TW[a.t]||0));const pend=all.filter(r=>!r.s).length;
- const ad=(r,c)=>`<div class="ad ${c}">${r.fl?'<i data-lucide="wand-sparkles" style="color:#b45309"></i>':c==='f'?'<i data-lucide="circle-check" style="color:#16a34a"></i>':'<i data-lucide="circle-x"></i>'}<b>${r.d}</b>${ptag(r.t)}</div>`;
+ const ad=(r,c)=>`<div class="ad ${c}">${r.fl?'<i data-lucide="wand-sparkles" style="color:#b45309"></i>':c==='f'?'<i data-lucide="circle-check" style="color:#16a34a"></i>':'<i data-lucide="circle-x"></i>'}${dlk(r.d,r.t,`<b>${r.d}</b>`)}${ptag(r.t)}${tll(r.t)}</div>`;
  pop.innerHTML=`<div class="phd"><b class="big">${n}</b><span style="font-size:13px;opacity:.8;display:flex;gap:5px;align-items:center">${m.parts.map(k=>`<i data-lucide="${(MO[k]||[])[0]}"></i>${(MO[k]||[])[1]}`).join(' + ')||'Kunstwort'}</span><span class="grB" style="background:${gcol(s.grade)};font-size:18px">Note ${gtxt(s.grade)}</span></div>
  <div class="tri">${PRODS.has('access')?'<span style="border:0;color:var(--mf)">AccessOne-Dreiklang</span>'+triad(n).map(([i,l,on])=>`<span class="${on?'on':''}"><i data-lucide="${i}"></i>${l}</span>`).join(''):''}</div>
  <div class="cols">
@@ -508,7 +528,7 @@ $('grid').addEventListener('mouseover',e=>{clearTimeout(closeT);const el=e.targe
 let closeT;const closePop=()=>{pop.classList.remove('on');hov=null;$('grid').classList.remove('dim');document.querySelectorAll('.t.hv').forEach(x=>x.classList.remove('hv'))};
 $('grid').addEventListener('mouseleave',()=>{closeT=setTimeout(closePop,250)});pop.addEventListener('mouseenter',()=>clearTimeout(closeT));pop.addEventListener('mouseleave',()=>{closeT=setTimeout(closePop,150)});
 addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
-const save=()=>{localStorage.setItem('ts8',JSON.stringify(TS));localStorage.setItem('tl9',JSON.stringify([...TL]));localStorage.setItem('prods10',JSON.stringify([...PRODS]));localStorage.setItem('src10',JSON.stringify([...SRCS]));localStorage.setItem('pre8',PRESET||'')};
+const save=()=>{localStorage.setItem('ts10',JSON.stringify(TS));localStorage.setItem('tl9',JSON.stringify([...TL]));localStorage.setItem('prods10',JSON.stringify([...PRODS]));localStorage.setItem('src12',JSON.stringify([...SRCS]));localStorage.setItem('pre10',PRESET||'')};
 document.addEventListener('click',e=>{if(e.target.closest('#mnT')){const b=e.target.closest('#mnT');document.body.classList.toggle('nomn');b.classList.toggle('on');return}const el=e.target.closest('[data-src],[data-prod],[data-pre],[data-tl],[data-tag],[data-sort],[data-n],[data-fav],[data-rm],#more,#cp');if(!el)return;const d=el.dataset;
  if(d.prod){PRODS.has(d.prod)&&PRODS.size>1?PRODS.delete(d.prod):PRODS.add(d.prod)}else if(d.src){SRCS.has(d.src)&&SRCS.size>1?SRCS.delete(d.src):SRCS.add(d.src)}else if(d.pre){PRESET=d.pre;TS={...PRESETS.find(p=>p.k===d.pre).set}}else if(d.tl){TL.has(d.tl)?TL.delete(d.tl):TL.add(d.tl)}
  else if(d.tag){TS[d.tag]=TS[d.tag]==1?-1:TS[d.tag]==-1?0:1;PRESET=null}else if(d.sort)SORT=d.sort;
@@ -519,8 +539,8 @@ document.addEventListener('click',e=>{if(e.target.closest('#mnT')){const b=e.tar
  save();ctrl();render();detail()});
 let qt;$('q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(render,150)});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const w=$('q').value.toLowerCase().replace(/[^a-z0-9-]/g,'');if(w){NAMES=[w,...NAMES.filter(x=>x!==w)];SEL=w;render();detail()}}});
-async function boot(){try{PR=await(await fetch('/api/prices')).json();UTLD=WANT.filter(t=>CC.includes(t)||PR[t]);ALLT=Object.keys(PR).filter(t=>/^[a-z]{2,10}$/.test(t));TL=new Set([...TL].filter(t=>UTLD.includes(t)))}catch{}
- try{const c=await(await fetch('/api/cache')).json();for(const[d,v]of Object.entries(c))ST.set(d,v)}catch{}ctrl();render();favs();
+async function boot(){try{for(let i=0;i<6;i++){PR=await(await fetch('/api/prices')).json();if(Object.keys(PR).length>50)break;await new Promise(r=>setTimeout(r,2500))}UTLD=WANT.filter(t=>CC.includes(t)||PR[t]);ALLT=Object.keys(PR).filter(t=>/^[a-z]{2,10}$/.test(t));TL=new Set([...TL].filter(t=>UTLD.includes(t)))}catch{}
+ try{const c=await(await fetch('/api/cache')).json();for(const[d,v]of Object.entries(c))ST.set(d,v)}catch{}try{const v=await(await fetch('/api/verified')).json();for(const[d,x]of Object.entries(v))VF.set(d,x)}catch{}ctrl();render();favs();
  const all=NAMES.flatMap(n=>['com','at','de','io','one','app','id','eu','ch','ai'].map(t=>n+'.'+t).concat(flows(n).map(h=>h.d))).filter(d=>!ST.has(d));
  for(let i=0;i<all.length;i+=4000)fetch('/api/warm',{method:'POST',body:JSON.stringify({domains:all.slice(i,i+4000)})});
  setInterval(async()=>{try{const st=await(await fetch('/api/stats')).json();$('pt').innerHTML=`<i data-lucide="database-zap"></i> ${st.cached.toLocaleString('de')} · ${st.rate}/s${st.queue?' · '+st.queue+' offen':''}`;lucide.createIcons();$('pbi').style.width=Math.min(100,st.cached/(NAMES.length*10)*100)+'%';
@@ -613,6 +633,105 @@ const MODS=[
  ['landmark','Fintaro','Fintaro','fintaro','fin','fix','DATEV::e|BMD::e|lexoffice::e|sevDesk::e']];
 const DESC={'WhatsApp':'WhatsApp-Chats im Team lesen & beantworten','Präsentationen':'PowerPoint öffnen & bearbeiten','PDF':'PDFs ansehen & markieren','Design-Dateien':'Figma, Photoshop, Illustrator ansehen','Buchungslinks':'Termine von Kunden buchen lassen','Coding-Agenten':'KI schreibt & prüft Code','KI-Bilder':'Bilder per KI erzeugen','Import':'Daten aus anderen Tools übernehmen','E-Mail':'E-Mails lesen, schreiben, sortieren','Channels':'Team-Chat in Kanälen','Calls / Telefonie':'Telefonieren, auch übers Festnetz','Meetings':'Video-Besprechungen','Documents':'Texte gemeinsam schreiben','Spreadsheets':'Tabellen rechnen','Databases':'Listen & Datenbanken','Canvas':'Whiteboard zum Skizzieren','Meeting Notes':'Besprechungen mitschreiben lassen','Second Brain':'Firmenwissen an einem Ort','Suche':'Alles auf einmal durchsuchen','Dateien':'Dateien ablegen & teilen','Tasks':'Aufgaben verteilen & abhaken','Kalender':'Termine planen','Projekte':'Arbeit in Projekte ordnen','CRM':'Kunden & Kontakte pflegen','Forms':'Umfragen & Formulare','Agents':'KI-Helfer, die Aufgaben erledigen','Routines':'Wiederkehrendes automatisch erledigen','Workflows V2':'Abläufe Schritt für Schritt (Pipeline)','Computer Use':'KI bedient den Computer für dich','bcli · Browser Live':'Browser in der Cloud, live zuschauen','vmcli · VM Live':'Rechner in der Cloud auf Knopfdruck','PC Live':'Deinen PC live aus der Ferne','opencli':'Jede Website als Werkzeug anbinden','AccessOne':'Ein Login, sicher, verbindet alle Programme','LicenseGuard':'Lizenzen automatisch prüfen','Login / Zitadel':'Wer bist du – sicher anmelden','Fintaro':'Belege, Buchhaltung & Finanzen'};
 const AREAS={talk:['Kommunikation','messages-circle','#eff6ff','#1d4ed8'],know:['Wissen & Dokumente','book-open','#f5f3ff','#6d28d9'],work:['Arbeit & Kunden','briefcase','#ecfeff','#0e7490'],auto:['Automation & Agenten','sparkles','#fff7ed','#c2410c'],live:['Live-Infrastruktur (mit David)','radio','#f0fdf4','#15803d'],sec:['Zugang & Sicherheit','shield','#fef2f2','#b91c1c'],fin:['Finanzen','landmark','#fffbeb','#92400e']};
+// Markenarchitektur: Namensvarianten je Modul (de | en | Kunstwort) + neue Module (Ideen).
+// Format ALTX: Macro-Original;de-Liste;en-Liste;Kunstwort-Liste   (Komma = Alternativen, erste = Standard)
+const ALTX=`
+E-Mail;Mail,Post,Briefkasten,Postfach,Postamt;Mail,Inbox,Courier,Letters,Dispatch;Mailo,Postio,Brevo,Epost,Postly
+Channels;Chat,Kanäle,Austausch,Plauderei,Funk;Chat,Channels,Talk,Huddle,Threads;Chatly,Talkio,Kanalo,Huddo,Threado
+WhatsApp;WhatsApp,Handy-Chat,Kundenchat,Messenger,Direktchat;WhatsApp,Messenger,Direct,Reach,Pocket;Waco,Whatso,Reacho,Pockto,Directa
+Calls / Telefonie;Telefon,Anruf,Hotline,Sprechstunde,Ruf;Call,Phone,Voice,Ring,Dial;Calla,Phonio,Voxo,Ringo,Diala
+Meetings;Meeting,Besprechung,Runde,Sitzung,Videochat;Meet,Room,Huddle,Sync,Session;Meeta,Roomio,Synco,Sessio,Huddo
+Documents;Dokumente,Texte,Schreibtisch,Dokumentation,Schriftstück;Docs,Write,Pages,Notes,Draft;Docio,Writa,Pagio,Draftly,Textio
+Präsentationen;Folien,Präsentation,Vortrag,Bühne,Pitch;Slides,Deck,Stage,Pitch,Show;Slidio,Decko,Stagio,Pitcha,Showly
+PDF;PDF,Leser,Lesemappe,Umschlag,Sichtmappe;PDF,Reader,Viewer,Paper,Print;Pdfo,Readio,Viewa,Papero,Printa
+Spreadsheets;Tabellen,Rechenblatt,Kalkulation,Raster,Zahlenwerk;Sheets,Grid,Cells,Calc,Ledger;Sheeto,Gridio,Cella,Calcio,Ledgo
+Databases;Datenbank,Listen,Register,Kartei,Archiv;Tables,Base,Records,Lists,Data;Tablo,Basio,Recordo,Listio,Datio
+Canvas;Whiteboard,Tafel,Skizze,Leinwand,Pinnwand;Board,Canvas,Whiteboard,Sketch,Wall;Boardo,Canvia,Sketcho,Wallio,Whitea
+Design-Dateien;Design,Entwurf,Gestaltung,Atelier,Werkstatt;Design,Studio,Draft,Craft,Atelier;Desigo,Studia,Draftio,Crafto,Ateli
+Meeting Notes;Mitschrift,Protokoll,Notizen,Gesprächsnotiz,Zusammenfassung;Notes,Minutes,Recap,Scribe,Transcript;Notio,Minuta,Recapo,Scribo,Transa
+Second Brain;Wissen,Gedächtnis,Zweithirn,Wissensspeicher,Archiv;Brain,Memory,Wiki,Knowledge,Mind;Brainio,Memo,Wikio,Knowa,Minda
+Suche;Suche,Finder,Spürnase,Fundstelle,Durchblick;Find,Search,Seek,Lookup,Spotlight;Findo,Searcha,Seeko,Lookio,Spotta
+Dateien;Dateien,Ablage,Speicher,Mappe,Archiv;Drive,Files,Storage,Vault,Folders;Drivio,Filo,Storo,Vaulta,Foldo
+Tasks;Aufgaben,Erledigt,To-dos,Aufgabenliste,Abhaken;Tasks,To-dos,Done,Checklist,Doing;Tasko,Todio,Donea,Checko,Doingo
+Kalender;Kalender,Termine,Zeitplan,Planer,Terminkalender;Calendar,Plan,Schedule,Agenda,Time;Kalo,Planio,Schedo,Agendo,Timio
+Buchungslinks;Termin buchen,Buchung,Terminlink,Sprechstunde,Reservierung;Book,Booking,Schedule,Reserve,Slots;Booko,Slotio,Reservo,Bookly,Slota
+Projekte;Projekte,Vorhaben,Räume,Baustellen,Vorhabenplan;Spaces,Projects,Boards,Workspaces,Plans;Spacio,Projo,Boardio,Workio,Planio
+CRM;Kontakte,Kunden,Adressbuch,Kundenkartei,Beziehungen;Clients,Contacts,People,Accounts,Relations;Clio,Contacto,Peoplo,Accounto,Relatio
+Forms;Formulare,Umfragen,Fragebogen,Eingabe,Erfassung;Forms,Surveys,Polls,Intake,Capture;Formo,Surveyo,Pollo,Intako,Captura
+Agents;Assistent,KI-Helfer,Gehilfe,Helferlein,Agenten;Agents,Assistant,Copilot,Helper,Aide;Agento,Assisto,Copilo,Helpa,Aido
+Routines;Automatik,Routinen,Dauerläufer,Regelwerk,Selbstläufer;Auto,Routines,Autopilot,Rules,Cron;Autio,Routo,Rulio,Cronio,Autop
+Workflows V2;Abläufe,Workflow,Fließband,Prozess,Fluss;Flow,Workflows,Pipelines,Process,Streams;Flowo,Pipio,Procio,Streamo,Flux
+Computer Use;Autopilot,Fernsteuerung,Bedienhand,Roboter,Handarbeit;Pilot,Autopilot,Operator,Hands,Driver;Pilota,Operio,Handio,Driverio,Pilo
+Coding-Agenten;Code,Programmierer,Entwickler,Codehelfer,Werkbank;Code,Dev,Coder,Builder,Forge;Codio,Devo,Coda,Builda,Forgio
+KI-Bilder;Bilder,Bildwerkstatt,Malerei,Fotolabor,Gestalter;Image,Pixel,Studio,Canvas,Art;Imagio,Pixa,Studio,Artio,Pictra
+bcli · Browser Live;Browser Live,Cloud-Browser,Fernbrowser,Webfenster,Surfen;Browser Live,Cloud Browser,Surf,Web Live,Tabs;Browsa,Surfio,Weblo,Tabio,Livra
+vmcli · VM Live;Cloud-Rechner,Box Live,Server auf Knopfdruck,Rechenbox,Maschine;Box Live,Cloud VM,Machine,Instance,Compute;Boxio,Maschia,Instano,Compo,Vmio
+PC Live;Fernzugriff,Desk Live,Mein PC,Fernrechner,Arbeitsplatz;Desk Live,Remote,Screen,Mirror,Teleport;Desko,Remoto,Screeno,Mirro,Teleo
+opencli;Anbindung,Verbinder,Schnittstelle,Brücke,Stecker;Connect,Bridge,Adapter,Hub,Link;Connecta,Bridgio,Adapto,Hubo,Linko
+AccessOne;Zugang,Schlüssel,Pforte,Einlass,Zutritt;Access,Key,Gate,Entry,Pass;Acceso,Keyra,Gatio,Entro,Passo
+LicenseGuard;Lizenzwächter,Prüfer,Wächter,Lizenzprüfung,Regelhüter;Guard,License,Compliance,Checker,Clearance;Guardo,Licenso,Compli,Checkio,Cleara
+Login / Zitadel;Anmeldung,Login,Ausweis,Identität,Konto;ID,Login,Identity,Sign-in,Account;Idio,Logio,Identa,Signo,Acco
+Import;Import,Übernahme,Umzug,Einzug,Einlesen;Import,Migrate,Move,Bring,Sync;Importa,Migro,Movio,Bringo,Synca
+`;
+// Format EXT: Bereich;Name (de);lucide-Icon;Beschreibung;de-Liste;en-Liste;Kunstwort-Liste
+const EXT=`
+talk;Newsletter;newspaper;Rundschreiben an viele Empfänger;Rundbrief,Newsletter,Verteiler,Infobrief,Postwurf;Newsletter,Digest,Broadcast,Bulletin,Updates;Newsa,Digesto,Casta,Bulleta,Updo
+talk;Community;users-round;Forum und Mitgliederbereich;Forum,Gemeinschaft,Stammtisch,Treffpunkt,Runde;Community,Forum,Circle,Club,Hub;Commu,Forumo,Circlo,Clubo,Hubi
+talk;Sprachnachrichten;mic;Kurze Sprachnotizen im Team;Sprachpost,Sprachnachricht,Funkspruch,Zuruf,Stimme;Voice,Voicemail,Echo,Talkie,Notes;Voxa,Voico,Echoa,Talkio,Voxy
+talk;Durchsagen;megaphone;Team-Neuigkeiten und Betriebsmeldungen;Durchsage,Aushang,Schwarzes Brett,Ansage,Neuigkeiten;Announce,Bulletin,Pulse,Notice,News;Announco,Pulsa,Noticio,Newsa,Bullo
+know;Wiki;book-open;Gemeinsames Firmenwiki;Wiki,Handbuch,Nachschlagewerk,Wissensbuch,Lexikon;Wiki,Handbook,Library,Docs,Guide;Wikio,Handbo,Libra,Guida,Lexo
+know;Verträge;file-signature;Verträge verwalten und fristgerecht verlängern;Verträge,Vertragsmappe,Abkommen,Vereinbarungen,Vertragswerk;Contracts,Agreements,Deals,Terms,Legal;Contro,Deala,Termo,Legio,Agreeo
+know;E-Signatur;pen-line;Dokumente rechtsgültig unterschreiben;Unterschrift,Signatur,Siegel,Zeichnung,Beglaubigung;Sign,Signature,Seal,Notarize,Autograph;Signa,Sealo,Notaro,Autogra,Signy
+know;Vorlagen;layout-template;Vorlagen für Dokumente Mails und Angebote;Vorlagen,Musterkoffer,Schablonen,Bausteine,Muster;Templates,Blueprints,Presets,Stencils,Starters;Templo,Blueo,Presto,Stenco,Starta
+know;Notizen;sticky-note;Schnelle persönliche Notizen;Notizen,Merkzettel,Notizbuch,Zettel,Gedankenstütze;Notes,Scratchpad,Memo,Jot,Pad;Notio,Scrato,Memoa,Jotto,Pado
+know;Medien;images;Bilder Videos und Logos zentral;Medien,Bildarchiv,Mediathek,Fotothek,Bibliothek;Media,Assets,Gallery,Library,Brand;Medio,Assetto,Gallo,Libro,Brando
+know;Archiv;archive;Alles revisionssicher aufbewahren;Archiv,Aufbewahrung,Gedächtnis,Registratur,Speicher;Archive,Vault,Records,Retain,Keep;Archa,Vaulto,Recordo,Reta,Archio
+know;Übersetzer;languages;Texte automatisch übersetzen;Übersetzer,Dolmetscher,Sprachbrücke,Sprachhilfe,Wortwechsel;Translate,Interpreter,Babel,Lingo,Polyglot;Transa,Interpo,Babelo,Lingua,Polya
+know;Transkription;captions;Gesprochenes in Text verwandeln;Abschrift,Mitschreiber,Diktat,Verschriftlichung,Textung;Transcribe,Scribe,Captions,Dictate,Speech;Transcro,Scribo,Capto,Dicta,Speecho
+work;Zeiterfassung;timer;Arbeitszeit und Projektzeit stempeln;Zeiterfassung,Stempeluhr,Zeitkonto,Stundenzettel,Uhr;Time,Timesheet,Clock,Tracker,Hours;Timo,Clocka,Tracko,Hourio,Chrono
+work;Personal;user-round;Mitarbeiter Verträge und Onboarding;Personal,Mannschaft,Belegschaft,Team,Kollegen;People,Team,Staff,HR,Crew;Peopla,Crewo,Staffa,Teamo,Hirio
+work;Urlaub;plane;Urlaub und Abwesenheit planen;Urlaub,Abwesenheit,Auszeit,Ferienplan,Freizeit;Leave,Time off,Vacation,Away,Break;Leavo,Offa,Vaco,Awayo,Breako
+work;Genehmigungen;badge-check;Freigaben einholen und nachverfolgen;Freigabe,Genehmigung,Abnahme,Zustimmung,Stempel;Approvals,Sign-off,Review,Approve,Gate;Approva,Reviewo,Gatio,Signoo,Okay
+work;Angebote;file-spreadsheet;Angebote schreiben und nachfassen;Angebote,Offerten,Kostenvoranschlag,Anbot,Kalkulation;Quotes,Proposals,Offers,Bids,Estimates;Quoto,Proposa,Offero,Bida,Estimo
+work;Support;life-buoy;Kundenanfragen als Tickets bearbeiten;Support,Kundendienst,Helpdesk,Beistand,Hilfe;Support,Helpdesk,Desk,Care,Assist;Suppo,Deska,Careo,Assisto,Helpa
+work;Fehler & Tickets;bug;Fehler melden und beheben;Fehlerliste,Störungen,Meldungen,Mängel,Tickets;Issues,Bugs,Tickets,Reports,Backlog;Issuo,Bugo,Ticko,Reporta,Backa
+work;Ziele (OKR);target;Ziele setzen und verfolgen;Ziele,Vorhaben,Zielbild,Kurs,Meilensteine;Goals,OKRs,Targets,Objectives,Milestones;Goalo,Okro,Targa,Objecta,Mileo
+work;Roadmap;map;Plan für die nächsten Monate;Fahrplan,Wegweiser,Plan,Zeitstrahl,Landkarte;Roadmap,Timeline,Plan,Route,Horizon;Roado,Timelo,Planio,Routa,Horizo
+work;Onboarding;door-open;Neue Mitarbeiter und Kunden einführen;Einstieg,Einführung,Willkommen,Empfang,Begrüßung;Onboarding,Welcome,Launch,Start,Intro;Onboa,Welcoma,Launcho,Starto,Introa
+work;Inventar;package;Geräte und Material verwalten;Inventar,Lager,Bestand,Gerätepark,Materialliste;Inventory,Assets,Stock,Gear,Stuff;Inventa,Assetto,Stocko,Geara,Stuffo
+work;Bewerbungen;user-plus;Bewerber sichten und einladen;Bewerber,Bewerbungen,Stellen,Einstellung,Talente;Hiring,Recruit,Talent,Jobs,Applicants;Hirio,Recruta,Talento,Jobio,Applico
+auto;Webhooks;webhook;Dienste per Ereignis verbinden;Auslöser,Ereignisse,Meldeleitung,Rückruf,Klingel;Webhooks,Triggers,Events,Hooks,Callbacks;Hooko,Trigga,Evento,Callbo,Hookly
+auto;Berichte;chart-column;Auswertungen auf Knopfdruck;Berichte,Auswertung,Zahlen,Kennzahlen,Bilanzblick;Reports,Analytics,Insights,Metrics,Stats;Reporta,Analyta,Insigho,Metrio,Statso
+auto;Dashboards;layout-dashboard;Alles Wichtige auf einen Blick;Übersicht,Cockpit,Armaturen,Leitstand,Schaltzentrale;Dashboard,Cockpit,Overview,Control,Mission;Dashio,Cockpo,Overa,Contro,Missio
+auto;Alarme;bell-ring;Benachrichtigung bei Problemen;Alarm,Warnung,Meldung,Wecker,Klingel;Alerts,Alarms,Pings,Notify,Beacon;Alerto,Alarma,Pingo,Notifa,Beacono
+auto;Chatbot;message-square-dashed;Bot für Kunden und Team;Chatbot,Auskunftsbot,Frageautomat,Gesprächspartner,Roboter;Chatbot,Bot,Assistant,Concierge,Answers;Botio,Chata,Concia,Answa,Boty
+auto;Datensammler;scan-search;Webseiten und Quellen automatisch auslesen;Sammler,Auslese,Abgreifer,Datenernte,Ernte;Scraper,Harvest,Collect,Crawl,Extract;Scrapo,Harvo,Colla,Crawla,Extro
+live;Statusseite;activity;Öffentliche Statusanzeige für Kunden;Statusseite,Lagebild,Ampel,Zustand,Betriebsanzeige;Status,Uptime,Health,Pulse,Signal;Statuso,Uptima,Healtho,Pulsa,Signa
+live;Überwachung;gauge;Server und Dienste im Blick;Überwachung,Wachposten,Messwerte,Kontrolle,Wächter;Monitor,Watch,Observe,Sentry,Metrics;Monito,Watcha,Observo,Sentra,Metrix
+live;Fernhilfe;headset;Kunden am Bildschirm helfen;Fernhilfe,Bildschirmhilfe,Fernwartung,Hilfestellung,Mitsurfen;Remote help,Assist,Co-browse,Support live,Rescue;Fernio,Assisto,Cobro,Rescua,Helpo
+live;Bildschirm teilen;screen-share;Bildschirm live zeigen;Bildschirm,Freigabe,Zeigen,Leinwand,Schaufenster;Screen,Share,Present,Cast,Show;Screeno,Sharia,Presenta,Casta,Showa
+sec;Passwörter;key-square;Passwörter sicher teilen;Passwörter,Schlüsselbund,Kennwörter,Tresor,Zugangsdaten;Passwords,Keychain,Vault,Secrets,Keys;Passo,Keycha,Vaulto,Secra,Keyla
+sec;Single Sign-On;log-in;Ein Login für alle Anwendungen;Einmal-Login,Sammelanmeldung,Durchgang,Dauerausweis,Generalschlüssel;SSO,One login,Single sign-on,Passkey,Unlock;Ssoa,Onelo,Passka,Unlocka,Sigo
+sec;2-Faktor;smartphone;Zweiter Schritt bei der Anmeldung;Zweitschlüssel,Bestätigung,Zweite Stufe,Handy-Code,Gegenzeichen;2FA,Verify,Authenticator,Code,Confirm;Duo,Verifa,Authio,Codo,Confa
+sec;Rollen & Rechte;users-round;Wer darf was sehen und tun;Rechte,Rollen,Berechtigungen,Zuständigkeit,Befugnis;Roles,Permissions,Access control,Rights,Policies;Rolo,Permi,Policio,Righta,Accesso
+sec;Protokoll (Audit);scroll-text;Wer hat wann was getan;Protokoll,Prüfspur,Logbuch,Nachweis,Chronik;Audit log,Trail,Ledger,Records,History;Audito,Traila,Logbo,Recorda,Histo
+sec;Backup;database-backup;Daten automatisch sichern;Sicherung,Datensicherung,Rückversicherung,Reserve,Ersatzkopie;Backup,Snapshot,Restore,Safe copy,Archive;Backo,Snapa,Resto,Safeco,Archa
+sec;Gäste-Zugang;user-plus;Externe sicher einladen;Gäste,Besucher,Externe,Gastzugang,Einladung;Guests,Visitors,Invite,Partners,Externals;Guesta,Visitor,Invito,Partno,Exta
+sec;Geräte;laptop;Geräte freigeben und sperren;Geräte,Gerätepark,Endgeräte,Arbeitsgeräte,Hardware;Devices,Endpoints,Fleet,Gear,Hardware;Devio,Endpo,Fleeto,Geara,Hardo
+sec;Datenschutz;scale;DSGVO-Pflichten erfüllen;Datenschutz,DSGVO,Privatsphäre,Auskunft,Schutzakte;Privacy,GDPR,Consent,Compliance,Shield;Privo,Gdpra,Consenta,Compli,Shielda
+fin;Rechnungen;receipt;Rechnungen schreiben und einlesen;Rechnungen,Fakturierung,Belege,Fakturen,Ausgangsbelege;Invoices,Billing,Receipts,Bills,Invoicing;Invoa,Billia,Receipto,Billo,Invoxa
+fin;Spesen;wallet;Spesen und Reisekosten erfassen;Spesen,Reisekosten,Auslagen,Kassenbons,Ausgaben;Expenses,Receipts,Spend,Claims,Travel;Expensa,Spendo,Claimo,Travla,Receo
+fin;Zahlungen;credit-card;Zahlungen senden und empfangen;Zahlungen,Überweisung,Kasse,Einzug,Zahlverkehr;Payments,Pay,Checkout,Transfers,Collect;Payo,Checka,Transa,Collecta,Cashio
+fin;Banking;landmark;Konten verbinden und abgleichen;Bankverbindung,Konten,Kontoabgleich,Bankanbindung,Girokonto;Banking,Accounts,Bank sync,Treasury,Cash;Bankio,Accta,Syncbo,Treasa,Cashly
+fin;Steuer & UVA;percent;Umsatzsteuer vorbereiten;Steuer,Umsatzsteuer,UVA,Finanzamt,Meldung;Tax,VAT,Returns,Filing,Compliance;Taxa,Vato,Filio,Returna,Compli
+fin;Gehälter;banknote;Gehaltsabrechnung;Gehalt,Lohn,Abrechnung,Lohnzettel,Entlohnung;Payroll,Salary,Wages,Pay slips,Compensation;Payro,Salaro,Wagio,Slipa,Compa
+fin;Budget;piggy-bank;Planung und Ist-Zahlen;Budget,Haushalt,Finanzplan,Kassenplan,Rücklage;Budget,Forecast,Plan,Funds,Runway;Budgo,Foreca,Planko,Fundo,Runwa
+`;
+const ALANGS=[['de','Deutsch'],['en','Englisch'],['art','Kunstwort']];let ALANG=localStorage.getItem('alang23')||'de';
+const asc=t=>t.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]/g,'');
+const ALT={};
+ALTX.trim().split('\n').forEach(l=>{const[o,d,e,a]=l.split(';');ALT[o]=[d,e,a].map(x=>x.split(','))});
+EXT.trim().split('\n').forEach(l=>{const[ar,o,ic,ds,d,e,a]=l.split(';');ALT[o]=[d,e,a].map(x=>x.split(','));DESC[o]=ds;MODS.push([ic,o,d.split(',')[0],asc(d.split(',')[0]),ar,'idea',''])});
 let MET=JSON.parse(localStorage.getItem('met22')||'{}');
 document.addEventListener('change',e=>{const k=e.target.dataset?.met;if(!k)return;const v=Math.max(0,Math.min(100,parseInt(e.target.value)||0));MET[k]=e.target.value===''?undefined:v;localStorage.setItem('met22',JSON.stringify(MET));renderArch()});
 let APRE=localStorage.getItem('apre17')||'own',AMODE=localStorage.getItem('amode17')||'std',AVAR=localStorage.getItem('avar19')||'fin';
@@ -621,23 +740,27 @@ function renderArch(){$('avar').innerHTML=AVARS.map(([k,l])=>`<button class="${A
  const root=AVAR==='neutral'?(($('aroot').value||'Via').trim()):'Fintaro';$('aroot').disabled=AVAR!=='neutral';const R0=root[0].toUpperCase()+root.slice(1).toLowerCase();const r=R0.toLowerCase();
  const pre=AVAR==='endorsed'?({own:'KIRA',kira:'KIRA',sw:'Serviceware',none:'KIRA'}[APRE]):({own:R0,kira:'KIRA',sw:'Serviceware',none:''}[APRE]);
  $('apre').innerHTML=[['own',R0],['kira','KIRA'],['sw','Serviceware'],['none','ohne']].map(([k,l])=>`<button class="${APRE===k?'on':''}" data-apre="${k}">${l}</button>`).join('');
- $('amode').innerHTML=[['std','Präfix + Standardname'],['stem','Stamm-Name'],['both','beides']].map(([k,l])=>`<button class="${AMODE===k?'on':''}" data-amode="${k}">${l}</button>`).join('');
+ $('amode').innerHTML=[['std','Präfix + Name'],['stem','Stamm-Name'],['both','beides'],['by','Name by Dach'],['dot','Subdomain']].map(([k,l])=>`<button class="${AMODE===k?'on':''}" data-amode="${k}">${l}</button>`).join('');
+ $('alang').innerHTML=ALANGS.map(([k,l])=>`<button class="${ALANG===k?'on':''}" data-alang="${k}">${l}</button>`).join('');
+ {const cands=[...new Set([...AEN,...AO])].filter(n=>n.length<=9&&(free(n+'.ai')||free(n+'.com')||flows(n).some(h=>free(h.d)))).map(n=>[n,score(n,'umbrella').grade]).sort((a,b)=>a[1]-b[1]).slice(0,48);
+  $('aroots').innerHTML=`<span class="lbl"><i data-lucide="crown"></i>Dachmarken-Varianten · frei, beste Note (${cands.length})</span>`+cands.map(([n,g])=>`<button class="chip ${AVAR==='neutral'&&n===($('aroot').value||'').toLowerCase()?'on':''}" data-aset="${n}" title="Note ${gtxt(g)} · ${free(n+'.ai')?'.ai ':''}${free(n+'.com')?'.com ':''}${flows(n).some(h=>free(h.d))?'fließt':''}">${n[0].toUpperCase()+n.slice(1)}<small style="opacity:.55;margin-left:4px">${gtxt(g)}</small></button>`).join('')}
  const home=free(r+'.ai')?r+'.ai':free(r+'.com')?r+'.com':flows(r).find(h=>free(h.d))?.d||(r+'.ai');
  const umbD=r==='fintaro'?'<b>fintaro.ai</b> · gehört euch':[r+'.ai',r+'.com'].map(d=>`${d} ${ST.get(d)==='free'?'<b>frei</b>':ST.has(d)?'vergeben':'prüfe'}`).join(' · ');
  let h=`<div class="ahero"><div class="lg">${R0[0]}</div><div><h1>${AVAR==='endorsed'?pre+' <span style="font-size:15px;color:#a1a1aa;font-weight:500">powered by Fintaro</span>':R0}</h1><p>${AVAR==='fin'?'Dachmarke = aws-gefördertes Projekt':AVAR==='endorsed'?'Partner-Marke, Technik von Fintaro':(pre&&APRE!=='own'?pre+' '+R0+' · lizenziert':'Dachmarke')} · ${MODS.length} Module in ${Object.keys(AREAS).length} Bereichen${AVAR==='neutral'?' · Fintaro bleibt eigene Marke':''}</p></div><div class="dm2">${umbD}<br>Module als Subdomain: <span style="color:#c4b5fd">modul.${home}</span></div></div><div class="clu">`;
  for(const[ak,[al,ai,bg,fg]]of Object.entries(AREAS)){const ms=MODS.filter(m=>m[4]===ak);
-  h+=`<div class="cl" style="--cbg:${bg};--cfg:${fg}"><div class="ch"><i data-lucide="${ai}"></i>${al}<small>${ms.length}</small></div>`+ms.map(([i,orig,std,stem,_,st,rep])=>{if(DEN[orig]){std=DEN[orig][1];stem=DEN[orig][2]}const phi=DEN[orig]?DEN[orig][0]:null;
+  h+=`<div class="cl" style="--cbg:${bg};--cfg:${fg}"><div class="ch"><i data-lucide="${ai}"></i>${al}<small>${ms.length}</small></div>`+ms.map(([i,orig,std,stem,_,st,rep])=>{if(DEN[orig]){std=DEN[orig][1];stem=DEN[orig][2]}const alts=(st!=='fix'&&ALT[orig])?ALT[orig][ALANG==='de'?0:ALANG==='en'?1:2]:null;if(alts){std=alts[0];stem=asc(alts[0])}const phi=DEN[orig]?DEN[orig][0]:null;
    const fix=st==='fix'&&AVAR==='neutral';if(st==='fix'&&AVAR!=='neutral'){std='Buchhaltung';stem='buchhaltung'}const stemN=fix?'Fintaro':R0+stem[0].toUpperCase()+stem.slice(1);const stdN=fix?'Fintaro':std;
-   const main=fix?`<b>Fintaro</b>`:AMODE==='stem'?`<b>${stemN}</b>`:`${pre?`<span class="pre">${pre}</span>`:''}<b>${stdN}</b>`;
+   const main=fix?`<b>Fintaro</b>`:AMODE==='stem'?`<b>${stemN}</b>`:AMODE==='by'?`<b>${stdN}</b> <span class="pre">by ${R0}</span>`:AMODE==='dot'?`<b>${stem}.${home}</b>`:`${pre?`<span class="pre">${pre}</span>`:''}<b>${stdN}</b>`;
    const alt=!fix&&AMODE==='both'?` · <span>${stemN}</span>`:'';
    const sd=fix?'fintaro.ai':`${stem}.${home}`;
-   return `<div class="md"><div class="ic">${phi?`<i class="ph ph-${phi}" style="font-size:18px"></i>`:`<i data-lucide="${i}"></i>`}</div><div class="nm">${st===''?`<span class="mcb" title="Von Macro abgedeckt">${MACROSVG}</span>`:''}${main}${st==='new'?'<span class="tg2 new">neu</span>':''}${fix?'<span class="tg2 fix">eigene Marke · by '+R0+'</span>':''}<div style="color:var(--fg);font-size:11.5px">${DESC[orig]||''}</div><div><i data-lucide="corner-down-right" style="width:11px;height:11px"></i>Macro: ${orig}${alt}</div>${(REP2[orig]||rep)?`<div class="rps">${(REP2[orig]||rep).split('|').map(x=>{const p=x.split(':');const nm=p[0],md=p[p.length-1];const ic={e:'pencil-simple',v:'eye',s:'link-simple'}[md];return `<span class="rp ${md}" title="${nm} · ${{e:'bearbeiten',v:'nur ansehen',s:'angebunden'}[md]}"><i class="ph ph-${ic}"></i>${nm}</span>`}).join('')}</div>`:''}</div><div class="sd">${sd}${MI[orig]?`<a class="mtk" href="${MIB+MI[orig][3]}" target="_blank" title="Macro-Initiative: ${MI[orig][0]}"><span>Macro-Tasks</span><b>${MI[orig][1]}/${MI[orig][2]}</b><i style="--w:${MI[orig][2]?Math.round(MI[orig][1]/MI[orig][2]*100):0}%"></i></a>`:''}<div class="mt">${[['f','Fertig'],['s','Stabil']].map(([k,l])=>{const v=MET[orig+k];return `<label title="${l} – intern eintragen"><span>${l}</span><input data-met="${orig+k}" value="${v??''}" placeholder="–">%<i style="--w:${v||0}%"></i></label>`}).join('')}</div></div></div>`}).join('')+`</div>`}
+   return `<div class="md"><div class="ic">${phi?`<i class="ph ph-${phi}" style="font-size:18px"></i>`:`<i data-lucide="${i}"></i>`}</div><div class="nm">${st===''?`<span class="mcb" title="Von Macro abgedeckt">${MACROSVG}</span>`:''}${main}${st==='new'?'<span class="tg2 new">neu</span>':''}${st==='idea'?'<span class="tg2 new">Idee</span>':''}${fix?'<span class="tg2 fix">eigene Marke · by '+R0+'</span>':''}<div style="color:var(--fg);font-size:11.5px">${DESC[orig]||''}</div>${alts&&alts.length>1?`<div class="alts" title="Alternative Namen">${alts.slice(1).map(a=>`<span>${a}</span>`).join('')}</div>`:''}<div><i data-lucide="corner-down-right" style="width:11px;height:11px"></i>${st==='idea'?'Idee · neues Modul, noch nicht in Macro':'Macro: '+orig}${alt}</div>${(REP2[orig]||rep)?`<div class="rps">${(REP2[orig]||rep).split('|').map(x=>{const p=x.split(':');const nm=p[0],md=p[p.length-1];const ic={e:'pencil-simple',v:'eye',s:'link-simple'}[md];return `<span class="rp ${md}" title="${nm} · ${{e:'bearbeiten',v:'nur ansehen',s:'angebunden'}[md]}"><i class="ph ph-${ic}"></i>${nm}</span>`}).join('')}</div>`:''}</div><div class="sd">${sd}${MI[orig]?`<a class="mtk" href="${MIB+MI[orig][3]}" target="_blank" title="Macro-Initiative: ${MI[orig][0]}"><span>Macro-Tasks</span><b>${MI[orig][1]}/${MI[orig][2]}</b><i style="--w:${MI[orig][2]?Math.round(MI[orig][1]/MI[orig][2]*100):0}%"></i></a>`:''}<div class="mt">${[['f','Fertig'],['s','Stabil']].map(([k,l])=>{const v=MET[orig+k];return `<label title="${l} – intern eintragen"><span>${l}</span><input data-met="${orig+k}" value="${v??''}" placeholder="–">%<i style="--w:${v||0}%"></i></label>`}).join('')}</div></div></div>`}).join('')+`</div>`}
  h+=`</div><div class="cl" style="--cbg:#f4f4f5;--cfg:#27272a;margin-top:12px"><div class="ch"><i class="ph ph-folders"></i>Weitere Projekte aus Macro (Initiativen, Stand 27.11.)<small>${MEX.length}</small></div><div class="mexg">${MEX.map(([n,d,t,id])=>`<a class="mex" href="${MIB+id}" target="_blank"><span>${n}</span><b>${d}/${t}</b><i style="--w:${t?Math.round(d/t*100):0}%"></i></a>`).join('')}</div></div>`;$('arch').innerHTML=h;lucide.createIcons();queue([r+'.ai',r+'.com',...flows(r).map(x=>x.d)].filter(d=>!ST.has(d)))}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){document.body.classList.toggle('arch',t.dataset.tab==='arch');if(t.dataset.tab==='arch')renderArch()}
  const v=e.target.closest('[data-avar]');if(v){AVAR=v.dataset.avar;localStorage.setItem('avar19',AVAR);renderArch()}
  const p=e.target.closest('[data-apre]');if(p){APRE=p.dataset.apre;localStorage.setItem('apre17',APRE);renderArch()}
  const m=e.target.closest('[data-amode]');if(m){AMODE=m.dataset.amode;localStorage.setItem('amode17',AMODE);renderArch()}},true);
 document.addEventListener('input',e=>{if(e.target.id==='aroot')renderArch()});
+document.addEventListener('click',e=>{const l=e.target.closest('[data-alang]');if(l){ALANG=l.dataset.alang;localStorage.setItem('alang23',ALANG);renderArch();return}const c=e.target.closest('[data-aset]');if(c){$('aroot').value=c.dataset.aset;AVAR='neutral';localStorage.setItem('avar19',AVAR);renderArch()}},true);
 // family card -> open in architecture
 document.addEventListener('dblclick',e=>{const c=e.target.closest('.fc');if(!c)return;const nm=c.querySelector('.fh b').textContent.split(' ')[0];$('aroot').value=nm;document.querySelector('[data-tab="arch"]').click()});
 

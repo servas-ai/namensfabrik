@@ -1,0 +1,73 @@
+#!/usr/bin/env node
+// AccessOne · Englisch: cool + sicher klingend, Domain fließt (label.tld liest sich als ein Wort).
+// Ausgabe data/accessone-en.txt: "name" oder "name|tld" (tld = fließende Endung). Aufruf: node tools/gen-accessone-en.mjs
+import fs from 'node:fs';
+const W = (s) => s.split(/\s+/).filter(Boolean);
+
+// A) Material/Tier/Natur × Tor/Schlüssel/Burg-Kern  (ironkey, oakgate, ravenward …)
+const MAT = W(`iron steel stone oak onyx cobalt titan atlas north summit crest anchor harbor haven bright true clear sure prime noble crown royal sterling slate flint basalt granite ridge solid steady sound firm blue red silver gold amber ivory ebony cedar pine birch maple raven falcon eagle wolf lion fox owl hawk`);
+const CORE = W(`gate key lock vault keep ward guard shield pass port bridge door hold bolt seal bond link hub wall fort tower arch`);
+
+// B) Fließende Domains: label + Endung = ein Wort (gate.zone, key.one …)
+const LAB = W(`key gate pass safe trust vault seal bond haven shield guard ward lock sign proof verify secure sure true clear open enter allow grant admit access entry iron steel stone oak north summit anchor harbor bridge beacon sentry sentinel warden keeper steward bastion citadel aegis argus vigil crest atlas orbit bolt latch hinge hold wall fort tower arch crown royal prime noble bright solid steady sound`);
+const TLD = W(`one id zone link works cloud run team systems app tools`);
+
+// C) Erfundene, englisch klingende Kunstwörter (Sicherheits-Gefühl)
+const ROOT = W(`ver tru sec sur kei lok gat pas ward guar shiel vaul sig auth cred sent bast cit arg aeg vig hav har anch beac lant pol van red ram pal gar bai moa don cas key lock gate safe trust seal bond clear true sure`);
+const SUF = W(`a o ia io ly ify er ix is on ar um us ent ant ora ex ity ful ia ex ora ium eon`);
+
+// D) Handverlesene Wörter und Marken-Kandidaten
+const HAND = W(`
+bastion bulwark citadel keystone lodestar northstar polaris vanguard redoubt rampart parapet palisade stockade garrison bailey moat donjon castle
+sentinel sentry warden keeper steward chamberlain concierge doorman usher herald marshal custodian guardian protector defender
+aegis argus vigil beacon lantern harbor haven anchor mooring berth lighthouse
+veriq verio vervo verity veritas veri verox sekra secura secuvo secury securo trusta trusto trustly truvia truwa truly trueway
+kiro keyro keyla keyvo keyly keyra lokio lockra lockly gatra gatio gatly gately passly passio passra passage passport passkey
+wardly wardo wardex guardo guardia guardly shieldo shieldly vaulta vaultly vaultex sealio seally bondly bondio
+signa signly signio authly authio authra authora authex credly credo credia
+onegate onekey onepass oneward onelock onevault oneport onedoor onehub onelink oneseal onebond
+allgate allkey allpass allport allwise alldoor
+opengate openkey openpass openward openport opendoor openhub
+safegate safekey safepass safeward safeport safedoor safehub safelink safeseal
+trustgate trustkey trustpass trustward trustport trustdoor trusthub trustlink trustseal
+sureway surepass suregate surekey truepass truegate truekey trueward
+clearpass clearkey cleargate clearward clearport clearseal
+brightgate brightkey brightpass brightward
+nodelock nodekey nodegate nodeward nodepass
+hexgate hexkey hexward hexlock hexpass hexvault
+orbitgate orbitkey orbitpass orbitward orbitlock orbitvault
+quantgate quantkey quantpass quantward quantlock
+zerogate zerokey zeropass zeroward zerolock zerotrust
+primegate primekey primepass primeward primelock primevault
+`);
+
+const V = /[aeiouy]/;
+const join = (r, s) => (V.test(r.slice(-1)) && V.test(s[0]) ? r.slice(0, -1) + s : r + s);
+const CL = /(str|sch|nst|rst|ngt|nkt|spr|spl|scr|thr|chr|tch|ght|ntr|ndr|rtr|ntl|rch|rld|rnd|ldg)/;
+const ok = (n) => n.length >= 5 && n.length <= 10 && V.test(n)
+  && !/[^aeiouy]{4}/.test(n) && !/[^aeiouy]{3}$/.test(n) && !(/[^aeiouy]{3}/.test(n) && !CL.test(n))
+  && !/(.)\1\1/.test(n) && !/yn|yo|yi|iy|ae|uu|ii/.test(n) && !/(sch|tz|ß|ä|ö|ü)/.test(n);
+
+const out = new Map(); // name -> tld|''
+const add = (n, t = '') => { n = n.toLowerCase().replace(/[^a-z0-9]/g, ''); if (n.length < 4 || n.length > 14) return; if (t || !out.has(n)) out.set(n, t || out.get(n) || ''); };
+
+for (const m of MAT) for (const c of CORE) add(m + c);
+for (const l of LAB) for (const t of TLD) if (l !== t && (l + t).length <= 13) add(l + t, t);
+let h = 11;
+for (const r of ROOT) for (const s of SUF) {
+  const n = join(r, s); if (!ok(n)) continue;
+  h = (h * 29 + n.length * 13 + n.charCodeAt(0) + n.charCodeAt(n.length - 1)) % 997;
+  if (h % 100 < 38) add(n);
+}
+
+// E) Kräftige Kurzwörter (Tiere/Mythos/Stärke) × Tor/Schlüssel/ID – Stil "bond.id", "lion gate"
+const BEAST = W(`lion wolf bear bull tiger panther lynx stag ram orca viper cobra rhino bison mammoth griffin phoenix dragon hydra titan atlas zeus thor odin ares apollo nova apex alpha omega delta sigma vega orion rigel sirius bond core prime peak crest forge rock iron steel flint onyx jade opal ruby stone raven falcon hawk eagle fox orbit pulse spark bolt blaze storm thunder shadow ghost phantom nomad ranger scout pilot captain admiral knight templar paladin warden sentinel marshal sheriff crown royal regal noble sterling summit ridge cliff canyon glacier arctic polar boreal`);
+const POWER = W(`gate key id pass vault guard ward lock shield door port hold keep fort link hub`);
+for (const b of BEAST) for (const p of POWER) add(b + p, ['id'].includes(p) ? 'id' : '');
+for (const b of BEAST) for (const t of W('id one zone link run')) add(b + t, t);
+for (const n of HAND) add(n);
+
+const lines = [...out.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([n, t]) => (t ? `${n}|${t}` : n));
+fs.writeFileSync(new URL('../data/accessone-en.txt', import.meta.url), lines.join('\n') + '\n');
+const flows = lines.filter((l) => l.includes('|')).length;
+console.log(`${lines.length} Namen, davon ${flows} mit fließender Domain`);
