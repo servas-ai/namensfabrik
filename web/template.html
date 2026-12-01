@@ -412,14 +412,14 @@ const GEN=[];for(const h of HEADS)for(const t of TAILS)if(h!==t&&MO[h][1]!==MO[t
 let NAMES=[...new Set([...AEN,...AO,...BASE,...GEN])].filter(n=>AES.has(n)||AOS.has(n)||(n.length>=4&&n.length<=13&&!/[^aeiouy]{4}/.test(n)&&!/sch|tz.*tz/.test(n)));
 const src=n=>AES.has(n)?'ae':AOS.has(n)?'ao':BASE.includes(n)?'chat':mean(n).parts.some(k=>DEW.includes(k))?'de':mean(n).unk>1?'art':'en';
 const SRC=[['ae','AccessOne · Englisch','sparkles'],['ao','AccessOne · Mix','key-round'],['en','Englische Bausteine','languages'],['de','Deutsch, EN-sprechbar','castle'],['chat','Aus dem Chat','history'],['art','Kunstwörter','sparkles']];
-let SRCS=new Set(JSON.parse(localStorage.getItem('src12')||'["ae"]'));
+let SRCS=new Set(JSON.parse(localStorage.getItem('src13')||'["ae"]'));
 let PRODS=new Set(JSON.parse(localStorage.getItem('prods10')||'["umbrella","access"]'));
 // echte Endungen (ccTLDs fix, Rest nur wenn Porkbun sie verkauft)
 const CC=['at','de','ch','li','eu','io','ai','co','me','is','to','in','it','us','sh','so','gg','id'];
-const WANT=['com','io','ai','dev','app','one','at','de','eu','ch','cloud','tech','co','sh','run','net','id','pro','team','works','tools','systems','network','digital','space','link','zone','finance','money','pay','me','is','work','page','ink'];
+const WANT=['com','io','ai','dev','app','one','at','de','eu','ch','cloud','tech','co','sh','run','net','id','pro','team','works','tools','systems','network','center','studio','digital','space','link','zone','finance','money','pay','me','is','work','page','ink'];
 let UTLD=WANT.slice();
 const TW={ai:4,com:10,at:1,de:1,ch:1,eu:1,io:7,dev:7,app:7,one:7,cloud:6,tech:5,co:5,sh:4,run:5,net:5,id:6,pro:5,team:5,works:5,tools:4,systems:4,network:3,digital:3,space:3,link:5,zone:4,finance:5,money:4,pay:5,me:4,is:3,work:4,page:3,ink:3};
-let TL=new Set(JSON.parse(localStorage.getItem('tl11')||'["com","link","id","one","zone","io","app"]'));
+let TL=new Set(JSON.parse(localStorage.getItem('tl12')||'["com","ai","one","works","space","zone","network","center","io","app","run","cloud","studio","team","me","is","link","work","tools","systems","pro"]'));
 const PRODUCTS=[
  {k:'umbrella',l:'Dachmarke',i:'boxes',dirs:['all','kit','conn'],w:{sinn:1,de:1.3,en:1,dom:1.2,fam:2,uni:1.2}},
  {k:'access',l:'AccessOne',i:'plug-zap',dirs:['conn','sec','flow'],w:{sinn:1.6,de:1.3,en:1,dom:1,fam:1,uni:.8}},
@@ -469,7 +469,7 @@ const TAGS=[
  {k:'chat',i:'history',l:'Aus Chat',fn:n=>BASE.includes(n)},
  {k:'g2',i:'award',l:'Note ≤ 2,0',fn:n=>score(n).grade<=2}];
 const PRESETS=[{k:'p9',l:'Login-Fokus',i:'log-in',set:{reg:1,login:1}},{k:'p7',l:'Registrierbar',i:'shield-check',set:{reg:1}},{k:'p8',l:'Geprüft frei',i:'badge-check',set:{vok:1}},{k:'p1',l:'Beste Note',i:'award',set:{sense:1}},{k:'p2',l:'Domain fließt',i:'wand-sparkles',set:{flow:1}},{k:'p3',l:'DACH zuerst',i:'map',set:{dach:1,sense:1}},{k:'p4',l:'.com frei',i:'badge-check',set:{comf:1}},{k:'p5',l:'Kurz ≤7',i:'ruler',set:{s7:1,sense:1}},{k:'p6',l:'Ohne Deutsch-Teil',i:'globe',set:{german:-1,sense:1}},{k:'p0',l:'Alles',i:'rotate-ccw',set:{}}];
-let TS=JSON.parse(localStorage.getItem('ts11')||'{"reg":1,"login":1}'),PRESET=localStorage.getItem('pre11')||'p9';
+let TS=JSON.parse(localStorage.getItem('ts12')||'{"flow":1}'),PRESET=localStorage.getItem('pre12')||'p2';
 
 const okp=t=>PR[t]&&PR[t].reg!=null&&PR[t].renew!=null&&isFinite(PR[t].reg);
 const tot=t=>okp(t)?PR[t].reg+PR[t].renew:null;
@@ -563,7 +563,7 @@ $('grid').addEventListener('mouseover',e=>{clearTimeout(closeT);const el=e.targe
 let closeT;const closePop=()=>{pop.classList.remove('on');hov=null;$('grid').classList.remove('dim');document.querySelectorAll('.t.hv').forEach(x=>x.classList.remove('hv'))};
 $('grid').addEventListener('mouseleave',()=>{closeT=setTimeout(closePop,250)});pop.addEventListener('mouseenter',()=>clearTimeout(closeT));pop.addEventListener('mouseleave',()=>{closeT=setTimeout(closePop,150)});
 addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
-const save=()=>{localStorage.setItem('ts11',JSON.stringify(TS));localStorage.setItem('tl11',JSON.stringify([...TL]));localStorage.setItem('prods10',JSON.stringify([...PRODS]));localStorage.setItem('src12',JSON.stringify([...SRCS]));localStorage.setItem('pre11',PRESET||'')};
+const save=()=>{localStorage.setItem('ts12',JSON.stringify(TS));localStorage.setItem('tl12',JSON.stringify([...TL]));localStorage.setItem('prods10',JSON.stringify([...PRODS]));localStorage.setItem('src13',JSON.stringify([...SRCS]));localStorage.setItem('pre12',PRESET||'')};
 document.addEventListener('click',e=>{if(e.target.closest('#mnT')){const b=e.target.closest('#mnT');document.body.classList.toggle('nomn');b.classList.toggle('on');return}const el=e.target.closest('[data-src],[data-prod],[data-pre],[data-tl],[data-tag],[data-sort],[data-n],[data-fav],[data-rm],#more,#cp');if(!el)return;const d=el.dataset;
  if(d.prod){PRODS.has(d.prod)&&PRODS.size>1?PRODS.delete(d.prod):PRODS.add(d.prod)}else if(d.src){SRCS.has(d.src)&&SRCS.size>1?SRCS.delete(d.src):SRCS.add(d.src)}else if(d.pre){PRESET=d.pre;TS={...PRESETS.find(p=>p.k===d.pre).set}}else if(d.tl){TL.has(d.tl)?TL.delete(d.tl):TL.add(d.tl)}
  else if(d.tag){TS[d.tag]=TS[d.tag]==1?-1:TS[d.tag]==-1?0:1;PRESET=null}else if(d.sort)SORT=d.sort;
@@ -806,7 +806,7 @@ document.addEventListener('dblclick',e=>{const c=e.target.closest('.fc');if(!c)r
 
 // ---- Domains-Tab: spannendste Domains für AccessOne (Login-Fokus), zum Auswählen
 const DALL=['com','one','link','id','zone','io','app','ai','run','pro','team','works','cloud','dev','sh','tech'];
-let DTL=new Set(JSON.parse(localStorage.getItem('dtl2')||'["com","one","link","id","zone","io"]'));
+let DTL=new Set(JSON.parse(localStorage.getItem('dtl3')||'["com","ai","one","works","space","zone","network","center","io","app","run","cloud","studio","team","me","is","link","work","tools","systems","pro"]'));
 let DSEL=new Set(JSON.parse(localStorage.getItem('dsel1')||'[]'));let DONLY=localStorage.getItem('donly1')==='1';
 const LOGW=/(login|signin|passkey|token|badge|pass|key|gate|door|lock|vault|guard|ward|auth|shield|safe|trust|secure|access|entry|sentinel|warden|identity)/;
 function domCands(){const out=[],seen=new Set();
@@ -830,7 +830,7 @@ async function verifyDoms(ds){for(const d of ds)VPEND.add(d);if(VBUSY)return;VBU
 setInterval(()=>{if(document.body.classList.contains('dom')&&!VBUSY&&(pend.size||busy))renderDomSoft()},5000);
 let DT=null;function renderDomSoft(){clearTimeout(DT);DT=setTimeout(()=>{if(document.body.classList.contains('dom'))renderDom()},1500)}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){document.body.classList.toggle('dom',t.dataset.tab==='dom');if(t.dataset.tab==='dom')renderDom();return}
- const c=e.target.closest('[data-dtl]');if(c){const k=c.dataset.dtl;DTL.has(k)?DTL.delete(k):DTL.add(k);localStorage.setItem('dtl2',JSON.stringify([...DTL]));renderDom();return}
+ const c=e.target.closest('[data-dtl]');if(c){const k=c.dataset.dtl;DTL.has(k)?DTL.delete(k):DTL.add(k);localStorage.setItem('dtl3',JSON.stringify([...DTL]));renderDom();return}
  if(e.target.closest('[data-donly]')){DONLY=!DONLY;localStorage.setItem('donly1',DONLY?'1':'0');renderDom();return}
  if(e.target.closest('[data-dclr]')){DSEL.clear();localStorage.setItem('dsel1','[]');renderDom();return}
  if(e.target.closest('[data-dcopy]')){const s=[...DSEL].join('\n');navigator.clipboard&&navigator.clipboard.writeText(s).catch(()=>{});return}
