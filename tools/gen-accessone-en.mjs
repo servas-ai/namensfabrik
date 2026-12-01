@@ -81,6 +81,11 @@ for (const w of FW) for (const t of FT) {
     : PLACE.test(w) ? ['zone','works','team','space','cloud','link','one','ai','page','pay'].includes(t) : false;
   if (good) add(w + t, t);
 }
+
+// G) Noch mehr starke Wörter × Login-Endungen (Stil bond.id / lion.link)
+const BEAST2 = W(`jaguar puma cougar leopard cheetah hyena jackal coyote badger otter beaver moose elk bison yak oryx ibex condor osprey kestrel harrier merlin swift heron crane stork owl wren finch lark sparrow robin raven crow magpie jay kite vulture albatross pelican shark marlin manta barracuda kraken leviathan hydra sphinx chimera pegasus centaur minotaur cyclops golem wraith specter valkyrie viking spartan trojan roman saxon norse celt samurai ronin shogun ninja shaman druid oracle sage monk abbot bishop cardinal baron duke earl count prince regent tsar kaiser caesar consul tribune legion cohort phalanx bastion citadel keepfort castle tower turret rampart bulwark moat drawbridge portcullis`);
+for (const b of BEAST2) for (const t of W('id one link zone ai sh io app')) add(b + t, t);
+for (const b of BEAST2) for (const p of W('gate key pass vault lock guard ward shield door')) if (ok(b + p)) add(b + p);
 for (const n of HAND) add(n);
 
 const lines = [...out.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([n, t]) => (t ? `${n}|${t}` : n));
