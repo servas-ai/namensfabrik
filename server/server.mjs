@@ -41,8 +41,10 @@ http.createServer(async(q,s)=>{REQ=q;
  if(q.url.startsWith('/api/brandq')&&q.method==='POST'){let b='';for await(const c of q)b+=c;let ns=[];try{ns=JSON.parse(b).names||[]}catch{};return json(s,{queued:enqueue(ns.slice(0,300)),...qstatus()})}
  if(q.url.startsWith('/api/brand')){const n=new URL(q.url,'http://x').searchParams.get('name')||'';const u=new URL(q.url,'http://x');try{return json(s,await brand(n,{tmOnly:u.searchParams.get('tm')==='1'}))}catch(e){return json(s,{error:String(e).slice(0,200)})}}
  if(q.url.startsWith('/api/offers')){const d=new URL(q.url,'http://x').searchParams.get('d')||'';return json(s,{domain:d,status:cache.get(d)||null,offers:offers(d)})}
+ if(q.url.startsWith('/api/votes')){let j={};try{j=JSON.parse(fs.readFileSync('votes.json','utf8'))}catch{}return json(s,j)}
+ if(q.url.startsWith('/api/vote')&&q.method==='POST'){let b='';for await(const c of q)b+=c;let j={};try{j=JSON.parse(fs.readFileSync('votes.json','utf8'))}catch{};try{const {name,v}=JSON.parse(b);if(/^[a-z0-9-]{1,40}$/.test(name)){if(v===0)delete j[name];else j[name]={v:v>0?1:-1,t:Date.now()};fs.writeFileSync('votes.json',JSON.stringify(j))}}catch{};return json(s,{ok:1,n:Object.keys(j).length})}
  if(q.url.startsWith('/api/tldinfo')){await pricesReady;return json(s,{iana:IANA,prices})}
- if(q.url.startsWith('/api/premium')){let j={};for(const f of ['premium.json','premium-login.json','premium-short.json','premium-mine.json','premium-tld.json','premium-big.json'])try{Object.assign(j,JSON.parse(fs.readFileSync(f,'utf8')))}catch{}return json(s,j)}
+ if(q.url.startsWith('/api/premium')){let j={};for(const f of ['premium.json','premium-login.json','premium-short.json','premium-mine.json','premium-tld.json','premium-big.json','premium-bild.json'])try{Object.assign(j,JSON.parse(fs.readFileSync(f,'utf8')))}catch{}return json(s,j)}
  if(q.url.startsWith('/api/prices')){await pricesReady;return json(s,prices)}
  if(q.url.startsWith('/api/cache'))return json(s,Object.fromEntries(cache));
  if(q.url.startsWith('/api/verified'))return json(s,Object.fromEntries(V));

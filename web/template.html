@@ -346,7 +346,7 @@ a.rp{text-decoration:none}a.rp:hover{border-color:#a1a1aa;background:#f4f4f5}
 @media (min-width:1900px){.clu{grid-template-columns:repeat(auto-fill,minmax(400px,1fr))!important}#archview{padding-left:24px;padding-right:24px}}
 @media (min-width:2400px){.clu{grid-template-columns:repeat(auto-fill,minmax(440px,1fr))!important}}
 /* Domains-Tab */
-#domview{display:none;padding:12px 18px}#tldview{display:none;padding:12px 18px}body.tld #tldview{display:block}body.tld .wrap,body.tld #archview,body.tld #famview,body.tld #domview{display:none}body.tld #prod,body.tld .inp{display:none!important}.tt{border-collapse:collapse;width:100%;font-size:12px}.tt th,.tt td{padding:5px 8px;border-bottom:1px solid #eee;text-align:left}.tt th{position:sticky;top:0;background:#fafafa;color:var(--mf);font-weight:500}.tt tr.sel{background:#f0fdf4}.tt tr.bad{color:#a1a1aa}.tchip{display:inline-flex;gap:4px;align-items:center;border:1px solid #e4e4e7;border-radius:6px;padding:3px 8px;margin-right:6px;cursor:pointer;font-size:12px;background:#fff}.tchip.on{background:#18181b;color:#fff;border-color:#18181b}
+#domview{display:none;padding:12px 18px}.vb{display:inline-flex;gap:2px;margin-left:auto;margin-right:4px;position:relative;z-index:10000}.vb button{border:1px solid #e4e4e7;background:#fff;border-radius:5px;width:22px;height:20px;font-size:12px;line-height:1;cursor:pointer;color:#a1a1aa;padding:0}.vb button:hover{color:#e11d48;border-color:#e11d48}.vb button.on{background:#e11d48;color:#fff;border-color:#e11d48}.vb button.dn:hover{color:#18181b;border-color:#18181b}.vb button.dn.on{background:#18181b;border-color:#18181b;color:#fff}#tldview{display:none;padding:12px 18px}body.tld #tldview{display:block}body.tld .wrap,body.tld #archview,body.tld #famview,body.tld #domview{display:none}body.tld #prod,body.tld .inp{display:none!important}.tt{border-collapse:collapse;width:100%;font-size:12px}.tt th,.tt td{padding:5px 8px;border-bottom:1px solid #eee;text-align:left}.tt th{position:sticky;top:0;background:#fafafa;color:var(--mf);font-weight:500}.tt tr.sel{background:#f0fdf4}.tt tr.bad{color:#a1a1aa}.tchip{display:inline-flex;gap:4px;align-items:center;border:1px solid #e4e4e7;border-radius:6px;padding:3px 8px;margin-right:6px;cursor:pointer;font-size:12px;background:#fff}.tchip.on{background:#18181b;color:#fff;border-color:#18181b}
 body.dom #domview{display:block}body.dom .wrap,body.dom #archview,body.dom #famview{display:none}
 body.dom .top>.r:not(:first-child),body.dom .top>details{display:none}body.dom #prod,body.dom .inp{display:none!important}
 .dbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}.dbar .lbl{font:600 12px Geist;color:var(--mf);display:inline-flex;gap:5px;align-items:center}
@@ -366,7 +366,7 @@ body.dom .top>.r:not(:first-child),body.dom .top>details{display:none}body.dom #
   <div class="brand"><div class="logo"><i data-lucide="factory"></i></div>Namensfabrik</div><div class="tabs"><button class="on" data-tab="names"><i data-lucide="layout-grid"></i>Namen</button><button data-tab="fam"><i data-lucide="network"></i>Wortfamilien</button><button data-tab="arch"><i data-lucide="landmark"></i>Markenarchitektur</button><button data-tab="dom"><i data-lucide="globe"></i>Domains</button><button data-tab="tld"><i data-lucide="list"></i>Endungen</button><button data-tab="komp"><i data-lucide="compass"></i>Kompass</button><button data-tab="crea"><i data-lucide="sparkles"></i>Kreativ</button><button data-tab="test"><i data-lucide="award"></i>Marken-Test</button><button data-tab="prev"><i data-lucide="layout-template"></i>Vorschau</button></div>
   <label class="inp"><i data-lucide="search"></i><input id="q" placeholder="Filtern · eigenes Wort + Enter"></label>
   <div class="seg" id="prod"></div>
-  <div class="stats"><span id="pt"></span><span class="pb"><i id="pbi"></i></span><span><span id="vN" style="margin-right:8px;color:#16a34a;font-size:11px"></span><b id="sN">0</b> Namen</span></div>
+  <div class="stats"><span id="pt"></span><span class="pb"><i id="pbi"></i></span><span><span id="vN" style="margin-right:8px;color:#16a34a;font-size:11px"></span><button id="showden" class="chip" style="margin-right:8px;font-size:11px" title="Weggeklickte Namen ein-/ausblenden">✕ ausgeblendet zeigen</button><b id="sN">0</b> Namen</span></div>
  </div>
  <div class="r"><span class="lbl"><i data-lucide="book-a"></i>Wortquellen</span><div class="seg" id="srcs"></div><span class="lbl" style="margin-left:6px">Mehrfachauswahl möglich</span></div>
  <div class="r"><div id="presets" style="display:flex;gap:4px;flex-wrap:wrap"></div>
@@ -459,7 +459,7 @@ const TAGS=[
  {k:'dach',i:'map',l:'.at oder .de frei',fn:n=>free(n+'.at')||free(n+'.de')},
  {k:'s7',i:'ruler',l:'Kurz ≤12',fn:n=>(flows(n)[0]?.d||n).replace('.','').length<=12},
  {k:'ncok',i:'badge-check',l:'Kaufbar bestätigt',fn:n=>[...flows(n).map(h=>h.d),n+'.com'].some(d=>free(d)&&PREM[d]?.available===true&&!PREM[d]?.premium)},
- {k:'login',i:'log-in',l:'Sicherer Login',fn:n=>(FLM.get(n)==='in'||/^(lock|safe|sure|key|trust|pass)(in|id)/.test(n))||/(login|logon|signin|sign|log|pass|auth|anmelde)/.test(n)&&/(safe|secure|trust|guard|vault|shield|lock|sicher|wache|sure|key|pass|clear|ok)/.test(n)},
+ {k:'login',i:'log-in',l:'Sicherer Login',fn:n=>/^(warden|latch|seal|bolt|sentry|keeper|porter|usher|bastion|aegis|rampart|citadel|turnstile|gatekeeper|doorman|hallpass|keycard|keyring|keystone|padlock|deadbolt|lockbox|strongbox|passport|badge|signet|sigil|cipher|vault|tumbler|ward|guardian|sentinel|watchman|steward|concierge|bouncer|custodian|lockkeeper|locksmith|keysmith|gatehouse|portcullis|drawbridge|threshold|checkpoint|wicket|postern|sesame|opensesame)/.test(n)||(FLM.get(n)==='in'||/^(lock|safe|sure|key|trust|pass)(in|id)/.test(n))||/(login|logon|signin|sign|log|pass|auth|anmelde)/.test(n)&&/(safe|secure|trust|guard|vault|shield|lock|sicher|wache|sure|key|pass|clear|ok)/.test(n)},
  {k:'sec',i:'shield-check',l:'Sicherheit',fn:n=>mean(n).parts.some(k=>(MO[k]||[])[2]==='sec')},
  {k:'conn',i:'plug-zap',l:'Verbindung',fn:n=>mean(n).parts.some(k=>(MO[k]||[])[2]==='conn')},
  {k:'flowd',i:'workflow',l:'Ablauf',fn:n=>mean(n).parts.some(k=>(MO[k]||[])[2]==='flow')},
@@ -495,12 +495,17 @@ function ctrl(){
 function list(){const q=$('q').value.trim().toLowerCase();
  let a=NAMES.filter(n=>{if(q&&!n.includes(q))return false;if(!q&&!SRCS.has(src(n)))return false;for(const t of TAGS){const v=TS[t.k];if(!v)continue;const h=t.fn(n);if(v==1&&!h)return false;if(v==-1&&h)return false}return true});
  const S=new Map(a.map(n=>[n,score(n)]));
+ a=a.filter(n=>SHOWDEN||VOTES[n]?.v!==-1);
  if(SORT==='grade')a.sort((x,y)=>S.get(x).grade-S.get(y).grade||x.length-y.length);
  else if(SORT==='dom')a.sort((x,y)=>S.get(y).cs.dom-S.get(x).cs.dom||S.get(x).grade-S.get(y).grade);
  else if(SORT==='len')a.sort((x,y)=>x.length-y.length||S.get(x).grade-S.get(y).grade);else a.sort();
+ a.sort((x,y)=>(VOTES[y]?.v===1)-(VOTES[x]?.v===1));
  return[a,S]}
 function bestDom(n){const fl=flows(n).filter(h=>free(h.d)).map(h=>({d:h.d,t:h.t,fl:1}));const f=UTLD.filter(t=>free(n+'.'+t)).sort((a,b)=>(TW[b]||2)-(TW[a]||2)).map(t=>({d:n+'.'+t,t}));return[...fl,...f]}
-let LIM=1500;
+let LIM=1500;let VOTES={},SHOWDEN=false;fetch('/api/votes').then(r=>r.json()).then(j=>{VOTES=j;try{render()}catch{}}).catch(()=>{});
+const vote=(n,v)=>{const cur=VOTES[n]?.v||0;const nv=cur===v?0:v;if(nv)VOTES[n]={v:nv};else delete VOTES[n];fetch('/api/vote',{method:'POST',body:JSON.stringify({name:n,v:nv})});render()};
+document.addEventListener('mouseover',e=>{if(e.target.closest('.vb'))document.getElementById('pop')?.classList.remove('on')},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vote]');if(b){e.stopPropagation();e.preventDefault();vote(b.closest('[data-n]').dataset.n,+b.dataset.vote);return}if(e.target.closest('#showden')){SHOWDEN=!SHOWDEN;render()}},true);
 async function verifyList(names){const ds=[];for(const n of names){const c=bestDom(n).filter(x=>VT.has(x.t)&&okp(x.t)&&!VF.has(x.d));for(const x of c.slice(0,2))ds.push(x.d)}
  for(const d of ds)VPEND.add(d);if(VBUSY)return;VBUSY=true;let flip=0;
  while(VPEND.size){const b=[...VPEND].slice(0,120);b.forEach(d=>VPEND.delete(d));try{const r=await(await fetch('/api/verify',{method:'POST',body:JSON.stringify({domains:b})})).json();for(const[d,v]of Object.entries(r)){if(v){VF.set(d,v);if(v==='reg'){ST.set(d,'taken');flip++}}}}catch{}}
@@ -509,7 +514,7 @@ function paintV(){const n=document.querySelectorAll('#grid .t').length;$('vN')&&
 
 function render(){const[a,S]=list();const sh=a.slice(0,LIM);
  $('grid').innerHTML=sh.map(n=>{const s=S.get(n),m=mean(n),bd=bestDom(n);const known=['ai','com','at','de'].some(t=>ST.has(n+'.'+t));
-  return `<div class="t ${SEL===n?'sel':''}" data-n="${n}"><div class="h"><span class="n">${n}</span><span class="mi">${m.parts.slice(0,3).map(k=>`<i data-lucide="${(MO[k]||[])[0]}"></i>`).join('')}</span><span class="gr" style="background:${gcol(s.grade)}">${gtxt(s.grade)}</span></div>
+  return `<div class="t ${SEL===n?'sel':''}" data-n="${n}"><div class="h"><span class="n">${n}</span><span class="mi">${m.parts.slice(0,3).map(k=>`<i data-lucide="${(MO[k]||[])[0]}"></i>`).join('')}</span><span class="vb"><button data-vote="1" class="${VOTES[n]?.v===1?'on':''}" title="Favorit">♥</button><button data-vote="-1" class="dn ${VOTES[n]?.v===-1?'on':''}" title="Weg damit">✕</button></span><span class="gr" style="background:${gcol(s.grade)}">${gtxt(s.grade)}</span></div>
   <div class="mn">${m.parts.length?m.parts.map(k=>`<span class="mw"><i data-lucide="${(MO[k]||[])[0]}"></i>${(MO[k]||[])[1]}</span>`).join(' <em>+</em> ')+(m.unk>1?' <em>+ Kunst</em>':''):'<em>Kunstwort</em>'}</div><div class="bars">${CATS.map(c=>`<i title="${c.l} ${Math.round(s.cs[c.k])}"><b style="width:${s.cs[c.k]}%;background:${c.c}"></b></i>`).join('')}</div>
   <div class="dm ${bd.length?'':'no'}">${bd.length?(VF.get(bd[0].d)==='ok'?'<span title="RDAP bestätigt: wirklich frei" style="color:#16a34a">✓ </span>':'')+(bd[0].fl?`<span class="fl">${bd[0].d}</span>`:bd[0].d)+`<span class="x">${bd.length>1?'+'+(bd.length-1):''}</span>`:(known?'nichts frei':'prüfe …')}</div></div>`}).join('')+(a.length>LIM?`<button class="chip" id="more" style="grid-column:1/-1;justify-content:center">+${a.length-LIM} weitere</button>`:'');
  lucide.createIcons();$('sN').textContent=a.length;verifyList(a.slice(0,LIM));

@@ -4,6 +4,7 @@ data/RANKING-ACCESSONE.md (Top 100) + data/ranking-accessone.csv (alle). Aufruf:
 import json,glob,re,csv
 LOGIN=re.compile(r'(login|logon|signin|sign|log|pass|auth|key|anmelde)')
 SAFE=re.compile(r'(safe|secure|sure|trust|guard|vault|shield|lock|sicher|wache|clear)')
+BILD=re.compile(r'^(warden|latch|seal|bolt|sentry|keeper|porter|usher|bastion|aegis|rampart|citadel|turnstile|gatekeeper|doorman|hallpass|keycard|keyring|keystone|padlock|deadbolt|lockbox|strongbox|passport|badge|signet|sigil|cipher|vault|tumbler|ward|guardian|sentinel|watchman|steward|concierge|bouncer|custodian|lockkeeper|locksmith|keysmith|gatehouse|portcullis|drawbridge|threshold|checkpoint|wicket|postern|sesame|opensesame)')
 BAD=re.compile(r'(keylog|pipe|flow|connect|link$)')
 prem={}
 for f in glob.glob('data/premium*.json'):prem.update(json.load(open(f)))
@@ -12,6 +13,7 @@ for line in open('data/accessone-en.txt').read().split():
   n,_,t=line.partition('|');dom=(n[:-len(t)]+'.'+t) if t else n+'.com';base=dom.replace('.','')
   s=0;why=[]
   if LOGIN.search(n) and SAFE.search(n):s+=40;why.append('Login+sicher')
+  elif BILD.search(n):s+=40;why.append('Bild: Pförtner/Schloss')
   elif LOGIN.search(n) or SAFE.search(n):s+=15;why.append('halber Sinn')
   L=len(base);s+=max(0,20-max(0,L-5)*3);why.append(f'{L} Z.')
   if t:s+=15;why.append('Domain fließt')
