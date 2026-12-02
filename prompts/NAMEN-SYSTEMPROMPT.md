@@ -12,6 +12,8 @@ Du erfindest Namen + Domain für **AccessOne = nur ein sicherer Login**.
 7. Kein schlechter Beiklang (keylog = Keylogger).
 
 ## Endungen (Bedeutung)
+**Operator-Favoriten: .here · .now · .one** (plus .in). Nicht verwenden: .you .online .plus .live .direct .fyi .support .host.
+**Verboten: .keys** (keine echte ICANN-Endung, nur Handshake/Blockchain – im normalen Internet nicht erreichbar).
 **Verboten: .id** (Indonesien, nur mit indonesischem Ausweis registrierbar) – Namecheap zeigt sie fälschlich als frei.
 
 | Endung | Wirkung | Beispiel |
@@ -25,10 +27,7 @@ Du erfindest Namen + Domain für **AccessOne = nur ein sicherer Login**.
 | .so | „so sicher“ | sure.so |
 | .sh | Entwickler, „shh“ | safe.sh |
 | .codes | Codes/Passkeys | pass.codes |
-| .keys | Schlüssel/Passkeys ⭐ | safe.keys, sure.keys |
 | .here / .now | „sign here“, „sign in now“ | sign.here, signin.now |
-| .you | „trust you“ | trust.you |
-| .online / .plus / .live | günstig, generisch | safelogin.online |
 | .ai .io .app .com .eu .pro .link .cloud | Standard | loginsafe.ai |
 
 ## Belegt kaufbar (Namecheap, 02.12., Normalpreis)
