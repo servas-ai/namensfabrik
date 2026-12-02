@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// AccessOne · Englisch: cool + sicher klingend, Domain fließt (label.tld liest sich als ein Wort).
+// Prompt-gefilterter Kandidatenpool; schreibt nie direkt in den kanonischen Katalog.
 // Ausgabe data/accessone-en.txt: "name" oder "name|tld" (tld = fließende Endung). Aufruf: node tools/gen-accessone-en.mjs
 import fs from 'node:fs';
+import { loadPromptContext, validateCandidate } from './accessone-prompt-check.mjs';
 const W = (s) => s.split(/\s+/).filter(Boolean);
 
 // A) Material/Tier/Natur × Tor/Schlüssel/Burg-Kern  (ironkey, oakgate, ravenward …)
@@ -10,7 +11,7 @@ const CORE = W(`gate key lock vault keep ward guard shield pass port bridge door
 
 // B) Fließende Domains: label + Endung = ein Wort (gate.zone, key.one …)
 const LAB = W(`key gate pass safe trust vault seal bond haven shield guard ward lock sign proof verify secure sure true clear open enter allow grant admit access entry iron steel stone oak north summit anchor harbor bridge beacon sentry sentinel warden keeper steward bastion citadel aegis argus vigil crest atlas orbit bolt latch hinge hold wall fort tower arch crown royal prime noble bright solid steady sound`);
-const TLD = W(`one id zone link works cloud run team systems app tools`);
+const TLD = W(`in me one to ac is so sh codes ai io app com eu pro link cloud`);
 
 // C) Erfundene, englisch klingende Kunstwörter (Sicherheits-Gefühl)
 const ROOT = W(`ver tru sec sur kei lok gat pas ward guar shiel vaul sig auth cred sent bast cit arg aeg vig hav har anch beac lant pol van red ram pal gar bai moa don cas key lock gate safe trust seal bond clear true sure`);
@@ -64,12 +65,12 @@ for (const r of ROOT) for (const s of SUF) {
 const BEAST = W(`lion wolf bear bull tiger panther lynx stag ram orca viper cobra rhino bison mammoth griffin phoenix dragon hydra titan atlas zeus thor odin ares apollo nova apex alpha omega delta sigma vega orion rigel sirius bond core prime peak crest forge rock iron steel flint onyx jade opal ruby stone raven falcon hawk eagle fox orbit pulse spark bolt blaze storm thunder shadow ghost phantom nomad ranger scout pilot captain admiral knight templar paladin warden sentinel marshal sheriff crown royal regal noble sterling summit ridge cliff canyon glacier arctic polar boreal`);
 const POWER = W(`gate key id pass vault guard ward lock shield door port hold keep fort link hub`);
 for (const b of BEAST) for (const p of POWER) add(b + p, ['id'].includes(p) ? 'id' : '');
-for (const b of BEAST) for (const t of W('id one zone link run')) add(b + t, t);
+for (const b of BEAST) for (const t of W('in me one to ac is so sh codes ai io app com eu pro link cloud')) add(b + t, t);
 
 // F) Fließende Domains: Wort + Endung liest sich als Satz/Wort (safe.zone, trust.works, gate.systems)
 const FW = W(`login signin signon passkey token badge pass key id access entry door gate lock unlock vault guard guardian shield ward warden keeper keep safe secure trust sure true sound solid sealed locked quiet silent clear clean pure prime first open smart swift direct simple easy bright bold brave keen sharp wise fair just right trusted verified approved cleared granted one single unified united shared common mutual joint auth identity me my our your we`);
-const FT = W(`id one zone link ai app pro io sh team pay`);
-const FOK = new Set(['zone','works','team','systems','tools','cloud','link','run','network','digital','space','pay','work','page','money','finance','pro','one','tech','dev','ai','app','io','sh']);
+const FT = W(`in me one to ac is so sh codes ai io app com eu pro link cloud`);
+const FOK = new Set(['in','me','one','to','ac','is','so','sh','codes','ai','io','app','com','eu','pro','link','cloud']);
 for (const w of FW) for (const t of FT) {
   if (w === t || (w + t).length > 13 || !FOK.has(t)) continue;
   // nur Kombinationen, die als echte Redewendung/Wort taugen: Wort ≥3 Zeichen, Endung sinnvoll zur Wortart
@@ -84,11 +85,26 @@ for (const w of FW) for (const t of FT) {
 
 // G) Noch mehr starke Wörter × Login-Endungen (Stil bond.id / lion.link)
 const BEAST2 = W(`jaguar puma cougar leopard cheetah hyena jackal coyote badger otter beaver moose elk bison yak oryx ibex condor osprey kestrel harrier merlin swift heron crane stork owl wren finch lark sparrow robin raven crow magpie jay kite vulture albatross pelican shark marlin manta barracuda kraken leviathan hydra sphinx chimera pegasus centaur minotaur cyclops golem wraith specter valkyrie viking spartan trojan roman saxon norse celt samurai ronin shogun ninja shaman druid oracle sage monk abbot bishop cardinal baron duke earl count prince regent tsar kaiser caesar consul tribune legion cohort phalanx bastion citadel keepfort castle tower turret rampart bulwark moat drawbridge portcullis`);
-for (const b of BEAST2) for (const t of W('id one link zone ai sh io app')) add(b + t, t);
+for (const b of BEAST2) for (const t of W('in me one to ac is so sh codes ai io app com eu pro link cloud')) add(b + t, t);
 for (const b of BEAST2) for (const p of W('gate key pass vault lock guard ward shield door')) if (ok(b + p)) add(b + p);
 for (const n of HAND) add(n);
 
-const lines = [...out.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([n, t]) => (t ? `${n}|${t}` : n));
-fs.writeFileSync(new URL('../data/accessone-en.txt', import.meta.url), lines.join('\n') + '\n');
-const flows = lines.filter((l) => l.includes('|')).length;
-console.log(`${lines.length} Namen, davon ${flows} mit fließender Domain`);
+const context = loadPromptContext();
+const candidates = [];
+const seenNames = new Set();
+const seenDomains = new Set();
+for (const [n, t] of out.entries()) {
+  const line = t ? n + '|' + t : n;
+  const candidate = validateCandidate(line, context);
+  if (!candidate || candidate.errors.length) continue;
+  if (context.existingNames.has(candidate.name) || context.existingDomains.has(candidate.domain)) continue;
+  if (seenNames.has(candidate.name) || seenDomains.has(candidate.domain)) continue;
+  seenNames.add(candidate.name);
+  seenDomains.add(candidate.domain);
+  candidates.push(candidate);
+}
+candidates.sort((a, b) => a.domain.localeCompare(b.domain));
+const lines = candidates.map((candidate) => candidate.raw);
+fs.writeFileSync(new URL('../data/accessone-candidates.txt', import.meta.url), lines.join('\n') + (lines.length ? '\n' : ''));
+const verified = candidates.filter((candidate) => candidate.availability === 'available').length;
+console.log(lines.length + ' prompt-konforme Kandidaten in data/accessone-candidates.txt; ' + verified + ' mit frischem Verfügbarkeits-Snapshot; ' + (lines.length - verified) + ' ungeprüft. Hauptkatalog bleibt unverändert.');
