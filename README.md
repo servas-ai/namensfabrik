@@ -116,3 +116,8 @@ Jede UI-Änderung: deployen → Screenshots im **bcli-Cloud-Browser** → selbst
 ---
 
 <sub>SERVAS · privat · Strategie: <code>agent-live-status/reports/werkos2/</code></sub>
+
+## Namen beitragen
+- System-Prompt für KI-Namensgeber: [`prompts/NAMEN-SYSTEMPROMPT.md`](prompts/NAMEN-SYSTEMPROMPT.md) (enthält die AccessOne-Philosophie: nur sicherer Login, kurz, Domain fließt).
+- Neue Namen als Zeilen in `data/accessone-en.txt` (`name|tld` oder `name`) eintragen, committen, pushen.
+- Danach `./deploy.sh` (baut + spielt auf vm-namefab ein) und Namen per `POST /api/brandq {"names":[…]}` prüfen lassen.
