@@ -35,15 +35,23 @@ Kleinbuchstaben a–z, keine Dubletten zu `data/accessone-en.txt`.
 
 ## Wohin mit den Namen (Commit-Weg)
 Repo: `github.com/servas-ai/namensfabrik` (Spiegel `fintaro-ai/namensfabrik`), Branch `main`.
-1. Namen **ans Ende** von `data/accessone-en.txt` anhängen (Format oben, eine Zeile je Name). Andere Dateien nicht anfassen.
-2. Prüfen: `sort data/accessone-en.txt | uniq -d` muss leer sein.
+
+**0. Zuerst abgleichen (Pflicht):** `git pull --rebase`, dann jeden neuen Namen gegen
+`data/ALLE-NAMEN.txt` (alle bisherigen Namen der Fabrik) prüfen. Was dort schon steht, **weglassen**.
+```
+comm -13 data/ALLE-NAMEN.txt <(cut -d'|' -f1 neu.txt | sort -u)   # zeigt nur wirklich neue Namen
+```
+1. Nur die neuen Zeilen ans Ende von `data/accessone-en.txt` anhängen, ebenso die Namen (ohne `|tld`) in `data/ALLE-NAMEN.txt` (danach `sort -u -o data/ALLE-NAMEN.txt data/ALLE-NAMEN.txt`).
+2. **Einranken:** `python3 tools/rank.py` → aktualisiert `data/RANKING-ACCESSONE.md` (Top 100) und `data/ranking-accessone.csv` (alle).
+   Punkte: Sinn Login+sicher 40 · Kürze 20 · Domain fließt 15 · kaufbar 20 (Premium/vergeben −20) · Klang 5 · Off-Topic −30.
+   Im Commit die neuen Namen in den Top 20 nennen.
 3. Committen + pushen:
    ```
-   git add data/accessone-en.txt
-   git commit -m "feat: <N> AccessOne-Namen (<Thema>)"
-   git pull --rebase && git push origin main && git push fintaro main
+   git add data/accessone-en.txt data/ALLE-NAMEN.txt data/RANKING-ACCESSONE.md data/ranking-accessone.csv
+   git commit -m "feat: <N> AccessOne-Namen (<Thema>), neu in Top 20: <…>"
+   git push origin main && git push fintaro main
    ```
 4. Live schalten (nur mit VM-Zugang): `./deploy.sh`, danach Namen in 300er-Blöcken prüfen lassen:
    `ssh vm-namefab 'curl -s -XPOST -H content-type:application/json --data @- 127.0.0.1:8090/api/brandq' < block.json` mit `{"names":["surelogin", …]}`.
-5. Ohne VM-Zugang: nur Schritt 1–3, der Operator/Manager deployt.
+5. Ohne VM-Zugang: nur Schritt 0–3, der Manager deployt.
 Nichts kaufen, keine Domains registrieren.
