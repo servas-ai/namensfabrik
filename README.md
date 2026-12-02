@@ -118,6 +118,9 @@ Jede UI-Änderung: deployen → Screenshots im **bcli-Cloud-Browser** → selbst
 <sub>SERVAS · privat · Strategie: <code>agent-live-status/reports/werkos2/</code></sub>
 
 ## Namen beitragen
-- System-Prompt für KI-Namensgeber: [`prompts/NAMEN-SYSTEMPROMPT.md`](prompts/NAMEN-SYSTEMPROMPT.md) (enthält die AccessOne-Philosophie: nur sicherer Login, kurz, Domain fließt).
-- Neue Namen als Zeilen in `data/accessone-en.txt` (`name|tld` oder `name`) eintragen, committen, pushen.
-- Danach `./deploy.sh` (baut + spielt auf vm-namefab ein) und Namen per `POST /api/brandq {"names":[…]}` prüfen lassen.
+- KI-Systemprompt: prompts/NAMEN-SYSTEMPROMPT.md (AccessOne = nur ein sicherer Login; .id ist verboten).
+- Kandidatenpool erzeugen: node tools/gen-accessone-en.mjs. Das Skript schreibt ausschließlich data/accessone-candidates.txt und verändert den kanonischen Katalog nicht.
+- Prompt-Gate: node tools/accessone-prompt-check.mjs validate data/accessone-candidates.txt. Das prüft Format, Domain-Label-Länge (max. 9 Zeichen), Login- und Sicherheitssignal, verbotene Beiklänge, erlaubte TLDs, lokale Premium-/Verfügbarkeitssnapshots und bekannte exakte Marken.
+- Einpflegen: node tools/accessone-prompt-check.mjs apply data/accessone-candidates.txt. Es hängt nur neue, gültige und im frischen Snapshot verfügbare, nicht-premium Domains an data/accessone-en.txt an und sortiert data/ALLE-NAMEN.txt eindeutig. .id ist gesperrt. Bei unbekanntem Status ist eine Live-Registrarprüfung nötig; nur danach darf --allow-unverified verwendet werden.
+- Danach python3 tools/rank.py ausführen. Die Markenprüfung über TMview bleibt separat und muss die Rate-Limits beachten. Kein Domainkauf und keine Registrierung.
+- Wortfluss, Klang und vollständige Markenfreiheit bleiben menschliche Prüfungen; ein fehlender Treffer im lokalen Snapshot ist keine rechtliche Freigabe.

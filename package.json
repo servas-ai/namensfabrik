@@ -1,5 +1,10 @@
 {
   "dependencies": {
     "playwright-core": "^1.65.1"
+  },
+  "scripts": {
+    "names:candidates": "node tools/gen-accessone-en.mjs",
+    "names:validate": "node tools/accessone-prompt-check.mjs validate data/accessone-candidates.txt",
+    "test": "node --test"
   }
 }

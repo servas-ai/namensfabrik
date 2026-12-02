@@ -34,28 +34,32 @@ Du erfindest Namen + Domain für **AccessOne = nur ein sicherer Login**.
 surelog.in · trustlog.in · oksign.in · surelog.ai · loginsafe.ai · securelog.ai · oksign.io · signguard.io
 
 ## Ausgabe (eine Zeile je Name, nichts anderes)
-`<name ohne Punkt>|<tld>` wenn die Domain ins Wort fließt (`surelogin|in` → surelog.in), sonst `<name>` (= .com).
-Kleinbuchstaben a–z, keine Dubletten zu `data/accessone-en.txt`.
+- Format: name|tld, wenn die Endung an einer echten Wortgrenze in den gesprochenen Namen übergeht; sonst nur name (ergibt .com).
+- Das Limit von höchstens 9 Zeichen gilt für das tatsächliche Domain-Label vor dem Punkt, nicht für die interne Schreibweise inklusive TLD. Beispiele: trustlogin|in → trustlog.in (8 Zeichen), safeloginone|one → safelogin.one (9 Zeichen), safesh|sh → safe.sh (4 Zeichen).
+- Nur Kleinbuchstaben a–z, keine Leerzeichen, keine Listenzeichen, keine Erklärungen und keine Dubletten innerhalb des Blocks.
+- .id ist verboten und darf nie ausgegeben werden.
 
 ## Wohin mit den Namen (Commit-Weg)
-Repo: `github.com/servas-ai/namensfabrik` (Spiegel `fintaro-ai/namensfabrik`), Branch `main`.
+Repo: github.com/servas-ai/namensfabrik (Spiegel fintaro-ai/namensfabrik), Branch main.
 
-**0. Zuerst abgleichen (Pflicht):** `git pull --rebase`, dann jeden neuen Namen gegen
-`data/ALLE-NAMEN.txt` (alle bisherigen Namen der Fabrik) prüfen. Was dort schon steht, **weglassen**.
-```
-comm -13 data/ALLE-NAMEN.txt <(cut -d'|' -f1 neu.txt | sort -u)   # zeigt nur wirklich neue Namen
-```
-1. Nur die neuen Zeilen ans Ende von `data/accessone-en.txt` anhängen, ebenso die Namen (ohne `|tld`) in `data/ALLE-NAMEN.txt` (danach `sort -u -o data/ALLE-NAMEN.txt data/ALLE-NAMEN.txt`).
-2. **Einranken:** `python3 tools/rank.py` → aktualisiert `data/RANKING-ACCESSONE.md` (Top 100) und `data/ranking-accessone.csv` (alle).
-   Punkte: Sinn Login+sicher 40 · Kürze 20 · Domain fließt 15 · kaufbar 20 (Premium/vergeben −20) · Klang 5 · Off-Topic −30.
-   Im Commit die neuen Namen in den Top 20 nennen.
-3. Committen + pushen:
-   ```
+0. Zuerst abgleichen: git pull --rebase. Jeden Namen gegen data/ALLE-NAMEN.txt und jede Domain gegen data/accessone-en.txt prüfen. Bereits vorhandene Namen oder Domains weglassen.
+1. Kandidaten ausschließlich in data/accessone-candidates.txt ablegen. Niemals die kanonische data/accessone-en.txt direkt mit einem Generator überschreiben.
+2. Prüfen: node tools/accessone-prompt-check.mjs validate data/accessone-candidates.txt
+   - Exit 0: mechanisch gültig und Domainstatus im lokalen Snapshot frisch als verfügbar/nicht Premium belegt.
+   - Exit 2: Domainstatus unbekannt oder nicht frisch; Registrar live prüfen. Nur nach dokumentierter manueller Prüfung darf apply mit --allow-unverified verwendet werden.
+   - Exit 1: ungültige Zeilen, .id, bekannte Marken, Premium/vergebene Domains oder Dubletten im Kandidatenblock; nicht einpflegen.
+3. Einpflegen: node tools/accessone-prompt-check.mjs apply data/accessone-candidates.txt
+   - Hängt ausschließlich neue, gültige Kandidaten an data/accessone-en.txt an.
+   - Ergänzt data/ALLE-NAMEN.txt sortiert und eindeutig.
+   - Überspringt vorhandene Namen/Domains und bricht bei ungültigen oder doppelten Kandidaten ohne Änderung ab.
+   - --allow-unverified nur nach einer separaten Live-Domainprüfung und mit Evidenz im Commit/PR.
+4. Einranken: python3 tools/rank.py → aktualisiert data/RANKING-ACCESSONE.md (Top 100) und data/ranking-accessone.csv (alle). Neue Namen im Commit in den Top 20 nennen.
+5. Committen + pushen:
+   ~~~bash
    git add data/accessone-en.txt data/ALLE-NAMEN.txt data/RANKING-ACCESSONE.md data/ranking-accessone.csv
    git commit -m "feat: <N> AccessOne-Namen (<Thema>), neu in Top 20: <…>"
    git push origin main && git push fintaro main
-   ```
-4. Live schalten (nur mit VM-Zugang): `./deploy.sh`, danach Namen in 300er-Blöcken prüfen lassen:
-   `ssh vm-namefab 'curl -s -XPOST -H content-type:application/json --data @- 127.0.0.1:8090/api/brandq' < block.json` mit `{"names":["surelogin", …]}`.
-5. Ohne VM-Zugang: nur Schritt 0–3, der Manager deployt.
-Nichts kaufen, keine Domains registrieren.
+   ~~~
+6. Live schalten nur mit freigegebenem VM-Zugang: ./deploy.sh, danach Namen in 300er-Blöcken an /api/brandq senden. TMview-Sperren niemals umgehen; keine Domains kaufen oder registrieren.
+
+Die technische Prüfung ersetzt keine menschliche Prüfung von Wortfluss, Klang oder vollständiger Markenfreiheit. Der lokale Premium-/Verfügbarkeitssnapshot ist nur ein Guard; bei unbekanntem Status ist eine frische Registrarprüfung nötig. Bekannte exakte Marken werden blockiert, aber ein fehlender TMview-Treffer ist keine rechtliche Freigabe.
