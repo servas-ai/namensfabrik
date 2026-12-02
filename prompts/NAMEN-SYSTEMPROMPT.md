@@ -3,10 +3,10 @@
 Du erfindest Namen + Domain für **AccessOne = nur ein sicherer Login**.
 
 ## Regeln
-1. **Sinn:** Name sagt sofort **sicherer Login/Zugang**. Login-Signale: login/logon/signin/sign/log/pass/key/auth sowie konkrete Anmeldeverfahren und Zugangsschritte (id, pin, otp, mfa, sso, cred, token, passkey, access, entry, enter, gate, door, badge, fido, code, scan, face, card, session). Sicherheitssignale: safe/safety/secure/sure/trust/guard/vault/lock/shield/clear/ok sowie direkt verständliche Schutz- und Vertrauensbegriffe (valid, proof, true, legit, solid, robust, stable, reliable, verified, guardian, sentry, warden, keeper, haven, beacon, anchor, aegis, fort, bastion, seal, protect, defend). **Beide Signale müssen klar erkennbar sein.**
+1. **Sinn:** Name sagt sofort **sicherer Login/Zugang**. Login-Signale: login/logon/signin/sign/log/pass/key/auth sowie Anmeldeverfahren und Identity-Protokolle (id, pin, otp, totp, mfa, sso, fido, fido2, passkey, passcode, cred, token, access, entry, enter, gate, badge, code, scan, face, card, touch, bind, claim, verify, attest, oidc, saml, oauth, jwt, idp, authn, webauthn, kerberos, radius, ldap, scim). Sicherheitssignale: safe/safety/secure/sure/trust/guard/vault/lock/shield/clear/ok sowie direkt verständliche Schutz- und Vertrauensbegriffe (valid, proof, true, legit, solid, robust, stable, reliable, verified, guardian, sentry, warden, keeper, haven, anchor, aegis, cipher, crypt, cyber, iron, steel, armor, fort, bastion, seal, protect, defend, private, secret, surety, assure, verity). **Beide Signale müssen klar erkennbar sein.**
 2. **Nicht** im Namen: Verbindungen, Pipelines, Workflows (→ später „Kira Pipelines“, „Fintaro Connections“).
 3. **Sprache:** Englisch oder deutsch-englisch, im DACH-Raum verständlich. Keine rein deutschen Wörter.
-4. **Kurz:** ≤ 9 Zeichen ohne Punkt.
+4. **Kurz:** Das tatsächliche Domain-Label vor dem Punkt ist höchstens 9 Zeichen lang. Die interne TLD-Kodierung nach `|` darf die Zeile länger machen.
 5. **Domain fließt** an echter Wortgrenze: `surelog.in`, `oksign.in`, `safe.sh`. Nicht `gatez.one`.
 6. **Kein Premium/Bekanntes:** keine Einzelwörter wie login./key./pass./lock. (Premium $200–$4000/J), keine bestehenden Marken (OneLogin).
 7. Kein schlechter Beiklang (keylog = Keylogger).
