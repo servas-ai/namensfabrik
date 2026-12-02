@@ -489,17 +489,18 @@ function ctrl(){
  $('presets').innerHTML=PRESETS.map(p=>`<button class="chip ${PRESET===p.k?'on':''}" data-pre="${p.k}"><i data-lucide="${p.i}"></i>${p.l}</button>`).join('');
  $('legend').innerHTML=CATS.map(c=>`<span><i style="background:${c.c}"></i>${c.l}</span>`).join('');
  $('tlds').innerHTML=UTLD.map(t=>`<button class="${TL.has(t)?'on':''}" data-tl="${t}">.${t}</button>`).join('');
- $('sort').innerHTML=[['grade','Note'],['dom','Domain'],['len','Kürze'],['az','A–Z']].map(([k,l])=>`<button class="${SORT===k?'on':''}" data-sort="${k}">${l}</button>`).join('');
+ $('sort').innerHTML=[['grade','Beste Note'],['echt','Kürzeste Domain'],['dom','Domain'],['len','Kürze'],['az','A–Z']].map(([k,l])=>`<button class="${SORT===k?'on':''}" data-sort="${k}">${l}</button>`).join('');
  $('tags').innerHTML=TAGS.map(t=>`<button class="chip ${TS[t.k]==1?'on':TS[t.k]==-1?'off':''}" data-tag="${t.k}"><i data-lucide="${t.i}"></i>${t.l}</button>`).join('');
  lucide.createIcons()}
 function list(){const q=$('q').value.trim().toLowerCase();
- let a=NAMES.filter(n=>{if(q&&!n.includes(q))return false;if(!q&&ECHT.has(n)&&SRCS.has('echt'))return true;if(!q&&!SRCS.has(src(n)))return false;for(const t of TAGS){const v=TS[t.k];if(!v)continue;const h=t.fn(n);if(v==1&&!h)return false;if(v==-1&&h)return false}return true});
+ let a=NAMES.filter(n=>{if(q&&!n.includes(q))return false;if(!q&&ECHT.has(n)&&SRCS.has('echt'))return echtD(n).split('.')[0].length<=6;if(!q&&!SRCS.has(src(n)))return false;for(const t of TAGS){const v=TS[t.k];if(!v)continue;const h=t.fn(n);if(v==1&&!h)return false;if(v==-1&&h)return false}return true});
  const S=new Map(a.map(n=>[n,score(n)]));
  a=a.filter(n=>SHOWDEN||VOTES[n]?.v!==-1);
  if(SORT==='grade')a.sort((x,y)=>S.get(x).grade-S.get(y).grade||x.length-y.length);
  else if(SORT==='dom')a.sort((x,y)=>S.get(y).cs.dom-S.get(x).cs.dom||S.get(x).grade-S.get(y).grade);
  else if(SORT==='len')a.sort((x,y)=>x.length-y.length||S.get(x).grade-S.get(y).grade);else a.sort();
- if(SRCS.has('echt'))a.sort((x,y)=>{const ex=ECHT.has(x),ey=ECHT.has(y);if(ex!==ey)return ey-ex;if(!ex)return 0;return echtSt(x)[0]-echtSt(y)[0]||echtD(x).length-echtD(y).length});
+ if(SORT==='echt')a.sort((x,y)=>{const ex=ECHT.has(x),ey=ECHT.has(y);if(ex!==ey)return ey-ex;if(!ex)return 0;const kx=echtD(x).split('.')[0].length,ky=echtD(y).split('.')[0].length;return (kx>6)-(ky>6)||(echtSt(x)[0]===3)-(echtSt(y)[0]===3)||echtD(x).length-echtD(y).length||echtSt(x)[0]-echtSt(y)[0]});
+ {const bad=n=>ECHT.has(n)&&echtSt(n)[0]>=2;a.sort((x,y)=>bad(x)-bad(y))}
  a.sort((x,y)=>(VOTES[y]?.v===1)-(VOTES[x]?.v===1));
  return[a,S]}
 function bestDom(n){const fl=flows(n).filter(h=>free(h.d)).map(h=>({d:h.d,t:h.t,fl:1}));const f=UTLD.filter(t=>free(n+'.'+t)).sort((a,b)=>(TW[b]||2)-(TW[a]||2)).map(t=>({d:n+'.'+t,t}));return[...fl,...f]}
