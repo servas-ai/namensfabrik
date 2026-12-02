@@ -6,6 +6,7 @@ LOGIN=re.compile(r'(login|logon|signin|sign|log|pass|auth|key|anmelde|id|pin|otp
 SAFE=re.compile(r'(safe|secure|sure|trust|trusted|guard|vault|shield|lock|sicher|wache|clear|valid|proof|true|legit|solid|robust|stable|reliable|verified|verify|cert|attest|sentry|warden|keeper|haven|anchor|aegis|argus|vigil|fort|bastion|seal|protect|defend|private|secret|cipher|crypt|cyber|iron|steel|prime|firm|honest|genuine|proven|ward|sentinel|guardian|custos|surety|assure|verity|veritas|watch|armor|adamant|onyx|granite|flint|titan|noble|royal|regal|crown|clavis|janus)')
 BILD=re.compile(r'^(warden|latch|seal|bolt|sentry|keeper|porter|usher|bastion|aegis|rampart|citadel|turnstile|gatekeeper|doorman|hallpass|keycard|keyring|keystone|padlock|deadbolt|lockbox|strongbox|passport|badge|signet|sigil|cipher|vault|tumbler|ward|guardian|sentinel|watchman|steward|concierge|bouncer|custodian|lockkeeper|locksmith|keysmith|gatehouse|portcullis|drawbridge|threshold|checkpoint|wicket|postern|sesame|opensesame)')
 BAD=re.compile(r'(keylog|pipe|flow|connect|link|phish|attack|fraud)')
+ECHT=set(open('data/echt.txt').read().split()) if __import__('os').path.exists('data/echt.txt') else set()
 prem={}
 for f in glob.glob('data/premium*.json'):prem.update(json.load(open(f)))
 dns=set()
@@ -15,7 +16,8 @@ rows=[]
 for line in open('data/accessone-en.txt').read().split():
   n,_,t=line.partition('|');dom=(n[:-len(t)]+'.'+t) if t else n+'.com';base=dom.replace('.','')
   s=0;why=[]
-  if LOGIN.search(n) and SAFE.search(n):s+=40;why.append('Login+sicher')
+  if n in ECHT:s+=40;why.append('Echt-Klang')
+  elif LOGIN.search(n) and SAFE.search(n):s+=40;why.append('Login+sicher')
   elif BILD.search(n):s+=40;why.append('Bild: Pförtner/Schloss')
   elif LOGIN.search(n) or SAFE.search(n):s+=15;why.append('halber Sinn')
   L=len(n)-len(t) if t else len(n);s+=max(0,20-max(0,L-5)*3);why.append(f'{L} Z.')
