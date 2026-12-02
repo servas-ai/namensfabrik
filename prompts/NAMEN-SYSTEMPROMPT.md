@@ -25,6 +25,10 @@ Du erfindest Namen + Domain für **AccessOne = nur ein sicherer Login**.
 | .so | „so sicher“ | sure.so |
 | .sh | Entwickler, „shh“ | safe.sh |
 | .codes | Codes/Passkeys | pass.codes |
+| .keys | Schlüssel/Passkeys ⭐ | safe.keys, sure.keys |
+| .here / .now | „sign here“, „sign in now“ | sign.here, signin.now |
+| .you | „trust you“ | trust.you |
+| .online / .plus / .live | günstig, generisch | safelogin.online |
 | .ai .io .app .com .eu .pro .link .cloud | Standard | loginsafe.ai |
 
 ## Belegt kaufbar (Namecheap, 02.12., Normalpreis)
