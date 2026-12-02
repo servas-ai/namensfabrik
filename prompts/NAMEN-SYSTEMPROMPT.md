@@ -7,15 +7,16 @@ Du erfindest Namen + Domain für **AccessOne = nur ein sicherer Login**.
 2. **Nicht** im Namen: Verbindungen, Pipelines, Workflows (→ später „Kira Pipelines“, „Fintaro Connections“).
 3. **Sprache:** Englisch oder deutsch-englisch, im DACH-Raum verständlich. Keine rein deutschen Wörter.
 4. **Kurz:** ≤ 9 Zeichen ohne Punkt.
-5. **Domain fließt** an echter Wortgrenze: `surelog.in`, `oksign.in`, `sure.id`. Nicht `gatez.one`.
+5. **Domain fließt** an echter Wortgrenze: `surelog.in`, `oksign.in`, `safe.sh`. Nicht `gatez.one`.
 6. **Kein Premium/Bekanntes:** keine Einzelwörter wie login./key./pass./lock. (Premium $200–$4000/J), keine bestehenden Marken (OneLogin).
 7. Kein schlechter Beiklang (keylog = Keylogger).
 
 ## Endungen (Bedeutung)
+**Verboten: .id** (Indonesien, nur mit indonesischem Ausweis registrierbar) – Namecheap zeigt sie fälschlich als frei.
+
 | Endung | Wirkung | Beispiel |
 |---|---|---|
 | .in | „log in“, „sign in“ ⭐ | surelog.in, trustlog.in |
-| .id | Identität ⭐ | safelogin.id, keysafe.id |
 | .me | „log me in“ | signin.me |
 | .one | ein Login für alles | safelogin.one |
 | .to | „login.to“ | sign.to |
@@ -27,7 +28,7 @@ Du erfindest Namen + Domain für **AccessOne = nur ein sicherer Login**.
 | .ai .io .app .com .eu .pro .link .cloud | Standard | loginsafe.ai |
 
 ## Belegt kaufbar (Namecheap, 02.12., Normalpreis)
-surelog.in · trustlog.in · oksign.in · safelogin.id · loginsafe.id · keysafe.id · surelog.ai · loginsafe.ai · securelog.ai · oksign.io · signguard.io
+surelog.in · trustlog.in · oksign.in · surelog.ai · loginsafe.ai · securelog.ai · oksign.io · signguard.io
 
 ## Ausgabe (eine Zeile je Name, nichts anderes)
 `<name ohne Punkt>|<tld>` wenn die Domain ins Wort fließt (`surelogin|in` → surelog.in), sonst `<name>` (= .com).

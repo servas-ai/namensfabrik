@@ -16,6 +16,7 @@ for line in open('data/accessone-en.txt').read().split():
   L=len(base);s+=max(0,20-max(0,L-5)*3);why.append(f'{L} Z.')
   if t:s+=15;why.append('Domain fließt')
   p=prem.get(dom)
+  if t=='id':s-=60;why.append('.id nicht kaufbar (nur Indonesien)')
   if p and p.get('available') is True and not p.get('premium'):s+=20;why.append('kaufbar ✅')
   elif p and p.get('premium'):s-=20;why.append(f"Premium ${round(p.get('price') or 0)}")
   elif p and p.get('available') is False:s-=20;why.append('vergeben')
