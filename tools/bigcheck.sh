@@ -1,11 +1,11 @@
 #!/bin/bash
 # Wartet auf Fabrik-Crawl, filtert DNS-freie Domains, prüft sie bei Namecheap (2 bcli-Sitzungen parallel), synct auf VM
 cd ~/code/namensfabrik
-until [ "$(ssh vm-namefab 'curl -s 127.0.0.1:8090/api/brandall' | head -c 300 | grep -o '"queue":[0-9]*' | cut -d: -f2)" = "0" ]; do sleep 30; done
+[ -n "$SKIPWAIT" ] || until [ "$(ssh vm-namefab 'curl -s 127.0.0.1:8090/api/brandall' | head -c 300 | grep -o '"queue":[0-9]*' | cut -d: -f2)" = "0" ]; do sleep 30; done
 scp -q data/bigdom.txt vm-namefab:/tmp/
-ssh vm-namefab 'while read d; do curl -s "127.0.0.1:8090/api/offers?d=$d" | grep -q "\"status\":\"free\"" && echo $d; done < /tmp/bigdom.txt' > data/bigfree.txt
+[ -n "$SKIPWAIT" ] || ssh vm-namefab 'while read d; do curl -s "127.0.0.1:8090/api/offers?d=$d" | grep -q "\"status\":\"free\"" \&\& echo $d; done < /tmp/bigdom.txt' > data/bigfree.txt
 echo "frei laut DNS: $(wc -l < data/bigfree.txt)"
-split -n l/2 data/bigfree.txt /tmp/bigpart_
+python3 -c "l=open('data/bigfree.txt').read().split();open('/tmp/bigpart_aa','w').write('\n'.join(l[0::2])+'\n');open('/tmp/bigpart_ab','w').write('\n'.join(l[1::2])+'\n')"
 for x in a b; do
   bcli session create --ttl 6h --json 2>/dev/null | python3 -c "import json,sys;print(json.load(sys.stdin)['cdp_ws_url'])" > /tmp/cdp_$x.txt
 done

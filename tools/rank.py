@@ -2,8 +2,8 @@
 """AccessOne-Ranking: bewertet alle Namen aus data/accessone-en.txt (100 Punkte) und schreibt
 data/RANKING-ACCESSONE.md (Top 100) + data/ranking-accessone.csv (alle). Aufruf: python3 tools/rank.py"""
 import json,glob,re,csv
-LOGIN=re.compile(r'(login|logon|signin|sign|log|pass|auth|key|anmelde|id|pin|otp|mfa|sso|cred|token|gate|door|entry|enter|access|user|member|session|passkey|portal|badge|admit|grant|permit|code|tap|scan|face|bio|fido|card|touch|check|confirm|approve|allow|unlock|open|port|hub|identity|profile|account|magic|ticket|device|finger|web)')
-SAFE=re.compile(r'(safe|secure|sure|trust|guard|vault|shield|lock|sicher|wache|ok|clear|valid|proof|true|legit|solid|steady|strong|robust|stable|certain|honest|genuine|reliable|proven|verified|verify|verity|cert|attest|loyal|faithful|sentry|warden|keeper|beacon|haven|anchor|aegis|argus|vigil|fort|bastion|seal|sealed|protect|defend)')
+LOGIN=re.compile(r'(login|logon|signin|sign|log|pass|auth|key|anmelde)')
+SAFE=re.compile(r'(safe|secure|sure|trust|guard|vault|shield|lock|sicher|wache|clear)')
 BAD=re.compile(r'(keylog|pipe|flow|connect|link$)')
 prem={}
 for f in glob.glob('data/premium*.json'):prem.update(json.load(open(f)))
@@ -30,6 +30,6 @@ for line in open('data/accessone-en.txt').read().split():
 rows.sort(key=lambda r:(-r[0],len(r[2])))
 with open('data/ranking-accessone.csv','w',newline='') as f:
   w=csv.writer(f);w.writerow(['rang','punkte','name','domain','begruendung']);[w.writerow([i+1,*r]) for i,r in enumerate(rows)]
-md=['# AccessOne-Ranking (automatisch, tools/rank.py)','','Punkte: Login+sicher 40 · Kürze 20 · Domain fließt 15 · .here/.now/.one +10 · kaufbar 20 (Premium/vergeben −20; .id −60) · Klang 5 · Off-Topic −30','','| # | Punkte | Domain | Begründung |','|---|---|---|---|']
+md=['# AccessOne-Ranking (automatisch, tools/rank.py)','','Punkte: Sinn Login+sicher 40 · Kürze 20 · Domain fließt 15 · kaufbar 20 (Premium/vergeben −20) · Klang 5 · Off-Topic −30','','| # | Punkte | Domain | Begründung |','|---|---|---|---|']
 md+= [f'| {"👑" if i==0 else i+1} | {r[0]} | **{r[2]}** | {r[3]} |' for i,r in enumerate(rows[:100])]
 open('data/RANKING-ACCESSONE.md','w').write('\n'.join(md)+'\n');print(len(rows),'bewertet; Top 5:',[r[2] for r in rows[:5]])

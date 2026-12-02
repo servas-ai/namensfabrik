@@ -5,7 +5,8 @@ const RAMD=process.env.RAMDIR||'/dev/shm/namefab';fs.mkdirSync(RAMD,{recursive:t
 const cache=new Map(Object.entries(JSON.parse(fs.existsSync(CJ)?fs.readFileSync(CJ,'utf8'):'{}')));
 let prices={};const warm=[];const seen=new Set();let done=0,t0=Date.now(),active=0;
 async function loadPrices(){try{const j=await(await fetch('https://api.porkbun.com/api/json/v3/pricing/get',{method:'POST',body:'{}'})).json();
- for(const[t,v]of Object.entries(j.pricing||{}))prices[t]={reg:+v.registration,renew:+v.renewal}}catch(e){console.log('price err',e.message)}}
+ for(const[t,v]of Object.entries(j.pricing||{}))prices[t]={reg:+v.registration,renew:+v.renewal,special:v.specialType||null}}catch(e){console.log('price err',e.message)}}
+let IANA=[];fetch('https://data.iana.org/TLD/tlds-alpha-by-domain.txt').then(r=>r.text()).then(t=>{IANA=t.split('\n').filter(l=>l&&!l.startsWith('#')).map(l=>l.toLowerCase())}).catch(()=>{});
 async function check(d){if(cache.has(d))return cache.get(d);let s;
  try{const ns=await R.resolveNs(d);s=ns.length?'taken':'free'}catch(e){
   if(e.code==='ENOTFOUND'||e.code==='NXDOMAIN')s='free';else if(e.code==='ENODATA')s='taken';else s='unknown'}
@@ -40,6 +41,7 @@ http.createServer(async(q,s)=>{REQ=q;
  if(q.url.startsWith('/api/brandq')&&q.method==='POST'){let b='';for await(const c of q)b+=c;let ns=[];try{ns=JSON.parse(b).names||[]}catch{};return json(s,{queued:enqueue(ns.slice(0,300)),...qstatus()})}
  if(q.url.startsWith('/api/brand')){const n=new URL(q.url,'http://x').searchParams.get('name')||'';const u=new URL(q.url,'http://x');try{return json(s,await brand(n,{tmOnly:u.searchParams.get('tm')==='1'}))}catch(e){return json(s,{error:String(e).slice(0,200)})}}
  if(q.url.startsWith('/api/offers')){const d=new URL(q.url,'http://x').searchParams.get('d')||'';return json(s,{domain:d,status:cache.get(d)||null,offers:offers(d)})}
+ if(q.url.startsWith('/api/tldinfo')){await pricesReady;return json(s,{iana:IANA,prices})}
  if(q.url.startsWith('/api/premium')){let j={};for(const f of ['premium.json','premium-login.json','premium-short.json','premium-mine.json','premium-tld.json','premium-big.json'])try{Object.assign(j,JSON.parse(fs.readFileSync(f,'utf8')))}catch{}return json(s,j)}
  if(q.url.startsWith('/api/prices')){await pricesReady;return json(s,prices)}
  if(q.url.startsWith('/api/cache'))return json(s,Object.fromEntries(cache));
