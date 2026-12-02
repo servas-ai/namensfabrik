@@ -4,103 +4,103 @@ Punkte: Sinn Login+sicher 40 · Kürze 20 · Domain fließt 15 · kaufbar 20 (Pr
 
 | # | Punkte | Domain | Begründung |
 |---|---|---|---|
-| 👑 | 98 | **oksign.now** | Login+sicher, 9 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
-| 2 | 95 | **oklogin.one** | Login+sicher, 10 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
-| 3 | 95 | **oksign.here** | Login+sicher, 10 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
-| 4 | 95 | **logsafe.now** | Login+sicher, 10 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
-| 5 | 92 | **safelog.here** | Login+sicher, 11 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
-| 6 | 92 | **surelog.here** | Login+sicher, 11 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
-| 7 | 92 | **signsafe.now** | Login+sicher, 11 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
-| 8 | 91 | **oksign.in** | Login+sicher, 8 Z., Domain fließt, kaufbar ✅ |
-| 9 | 91 | **okpass.ai** | Login+sicher, 8 Z., Domain fließt, kaufbar ✅ |
-| 10 | 91 | **okpass.io** | Login+sicher, 8 Z., Domain fließt, kaufbar ✅ |
-| 11 | 90 | **safelogin.one** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
-| 12 | 90 | **loginsafe.one** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
-| 13 | 90 | **surelogin.one** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
-| 14 | 90 | **safelogin.now** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
-| 15 | 90 | **surelogin.now** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
-| 16 | 90 | **trustlog.here** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
-| 17 | 90 | **trustlogin.one** | Login+sicher, 13 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
-| 18 | 90 | **safesignin.one** | Login+sicher, 13 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
-| 19 | 90 | **securelogin.one** | Login+sicher, 14 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
-| 20 | 88 | **surelog.in** | Login+sicher, 9 Z., Domain fließt, kaufbar ✅ |
-| 21 | 88 | **okaylog.in** | Login+sicher, 9 Z., Domain fließt, kaufbar ✅ |
-| 22 | 88 | **surelog.me** | Login+sicher, 9 Z., Domain fließt, kaufbar ✅ |
-| 23 | 88 | **logsafe.ac** | Login+sicher, 9 Z., Domain fließt, kaufbar ✅ |
-| 24 | 88 | **logsafe.me** | Login+sicher, 9 Z., Domain fließt, kaufbar ✅ |
-| 25 | 85 | **trustlog.in** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
-| 26 | 85 | **saferlog.in** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
-| 27 | 85 | **guardlog.in** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
-| 28 | 85 | **vaultlog.in** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
-| 29 | 85 | **trustlog.me** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
-| 30 | 85 | **surepass.to** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
-| 31 | 85 | **signsafe.to** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
-| 32 | 85 | **signsafe.ac** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
-| 33 | 85 | **signsafe.sh** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
-| 34 | 85 | **passsafe.io** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
-| 35 | 85 | **signsure.io** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
-| 36 | 85 | **signsafe.me** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
-| 37 | 82 | **shieldlog.in** | Login+sicher, 11 Z., Domain fließt, kaufbar ✅ |
-| 38 | 82 | **loginsafe.is** | Login+sicher, 11 Z., Domain fließt, kaufbar ✅ |
-| 39 | 82 | **safelogin.so** | Login+sicher, 11 Z., Domain fließt, kaufbar ✅ |
-| 40 | 80 | **safelogin.app** | Login+sicher, 12 Z., Domain fließt, kaufbar ✅ |
-| 41 | 80 | **loginsafe.app** | Login+sicher, 12 Z., Domain fließt, kaufbar ✅ |
-| 42 | 80 | **loginguard.ai** | Login+sicher, 12 Z., Domain fließt, kaufbar ✅ |
-| 43 | 80 | **loginvault.ai** | Login+sicher, 12 Z., Domain fließt, kaufbar ✅ |
-| 44 | 80 | **trustlogin.app** | Login+sicher, 13 Z., Domain fließt, kaufbar ✅ |
-| 45 | 78 | **oksign.one** | Login+sicher, 9 Z., Domain fließt, Favoriten-Endung, ungeprüft |
-| 46 | 75 | **logsafe.one** | Login+sicher, 10 Z., Domain fließt, Favoriten-Endung, ungeprüft |
-| 47 | 75 | **keysafe.one** | Login+sicher, 10 Z., Domain fließt, Favoriten-Endung, ungeprüft |
-| 48 | 75 | **logsure.one** | Login+sicher, 10 Z., Domain fließt, Favoriten-Endung, ungeprüft |
-| 49 | 75 | **surekey.one** | Login+sicher, 10 Z., Domain fließt, Favoriten-Endung, ungeprüft |
-| 50 | 74 | **oklog.in** | Login+sicher, 7 Z., Domain fließt, ungeprüft |
-| 51 | 72 | **sure.ac** | halber Sinn, 6 Z., Domain fließt, kaufbar ✅ |
-| 52 | 72 | **passsafe.one** | Login+sicher, 11 Z., Domain fließt, Favoriten-Endung, ungeprüft |
-| 53 | 72 | **signsure.one** | Login+sicher, 11 Z., Domain fließt, Favoriten-Endung, ungeprüft |
-| 54 | 70 | **securekey.one** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, ungeprüft |
-| 55 | 70 | **trustsign.one** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, ungeprüft |
-| 56 | 68 | **locklog.in** | Login+sicher, 9 Z., Domain fließt, ungeprüft |
-| 57 | 68 | **keylock.me** | Login+sicher, 9 Z., Domain fließt, ungeprüft |
-| 58 | 68 | **keysafe.me** | Login+sicher, 9 Z., Domain fließt, ungeprüft |
-| 59 | 68 | **keysure.me** | Login+sicher, 9 Z., Domain fließt, ungeprüft |
-| 60 | 68 | **lockkey.in** | Login+sicher, 9 Z., Domain fließt, ungeprüft |
-| 61 | 68 | **lockkey.me** | Login+sicher, 9 Z., Domain fließt, ungeprüft |
-| 62 | 68 | **safekey.in** | Login+sicher, 9 Z., Domain fließt, ungeprüft |
-| 63 | 67 | **onelogin.one** | halber Sinn, 11 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
-| 64 | 66 | **lock.team** | halber Sinn, 8 Z., Domain fließt, kaufbar ✅ |
-| 65 | 66 | **keyin.app** | halber Sinn, 8 Z., Domain fließt, kaufbar ✅ |
-| 66 | 65 | **safesign.me** | Login+sicher, 10 Z., Domain fließt, ungeprüft |
-| 67 | 65 | **safelog.app** | Login+sicher, 10 Z., Domain fließt, ungeprüft |
-| 68 | 65 | **truelogin.one** | halber Sinn, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
-| 69 | 62 | **key.one** | halber Sinn, 6 Z., Domain fließt, Favoriten-Endung, ungeprüft |
-| 70 | 62 | **safelogin.ai** | Login+sicher, 11 Z., Domain fließt, ungeprüft |
-| 71 | 62 | **signguard.ai** | Login+sicher, 11 Z., Domain fließt, ungeprüft |
-| 72 | 62 | **passguard.ai** | Login+sicher, 11 Z., Domain fließt, ungeprüft |
-| 73 | 62 | **authguard.ai** | Login+sicher, 11 Z., Domain fließt, ungeprüft |
-| 74 | 61 | **abbot.one** | 8 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
-| 75 | 61 | **saxon.one** | 8 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
-| 76 | 60 | **signin.team** | halber Sinn, 10 Z., Domain fließt, kaufbar ✅ |
-| 77 | 60 | **signin.zone** | halber Sinn, 10 Z., Domain fließt, kaufbar ✅ |
-| 78 | 60 | **safelyin.in** | halber Sinn, 10 Z., Domain fließt, kaufbar ✅ |
-| 79 | 60 | **keepsafe.in** | halber Sinn, 10 Z., Domain fließt, kaufbar ✅ |
-| 80 | 60 | **safelogin.pro** | Login+sicher, 12 Z., Domain fließt, ungeprüft |
-| 81 | 59 | **pass.one** | halber Sinn, 7 Z., Domain fließt, Favoriten-Endung, ungeprüft |
-| 82 | 59 | **sign.one** | halber Sinn, 7 Z., Domain fließt, Favoriten-Endung, ungeprüft |
-| 83 | 58 | **turret.one** | 9 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
-| 84 | 57 | **trustsafe.is** | halber Sinn, 11 Z., Domain fließt, kaufbar ✅ |
-| 85 | 56 | **clear.one** | halber Sinn, 8 Z., Domain fließt, Favoriten-Endung, ungeprüft |
-| 86 | 56 | **guard.one** | halber Sinn, 8 Z., Domain fließt, Favoriten-Endung, ungeprüft |
-| 87 | 56 | **login.one** | halber Sinn, 8 Z., Domain fließt, Favoriten-Endung, ungeprüft |
-| 88 | 56 | **vault.one** | halber Sinn, 8 Z., Domain fließt, Favoriten-Endung, ungeprüft |
-| 89 | 55 | **key.ai** | halber Sinn, 5 Z., Domain fließt, ungeprüft |
-| 90 | 55 | **log.me** | halber Sinn, 5 Z., Domain fließt, ungeprüft |
-| 91 | 55 | **harrier.one** | 10 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
-| 92 | 55 | **vulture.one** | 10 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
-| 93 | 55 | **safelog.fyi** | Login+sicher, 10 Z., Domain fließt, Endung abgewählt, kaufbar ✅ |
-| 94 | 55 | **surelog.fyi** | Login+sicher, 10 Z., Domain fließt, Endung abgewählt, kaufbar ✅ |
-| 95 | 55 | **oksign.live** | Login+sicher, 10 Z., Domain fließt, Endung abgewählt, kaufbar ✅ |
-| 96 | 54 | **abbot.sh** | 7 Z., Domain fließt, kaufbar ✅ |
-| 97 | 54 | **norse.sh** | 7 Z., Domain fließt, kaufbar ✅ |
-| 98 | 53 | **locked.one** | halber Sinn, 9 Z., Domain fließt, Favoriten-Endung, ungeprüft |
-| 99 | 53 | **secure.one** | halber Sinn, 9 Z., Domain fließt, Favoriten-Endung, ungeprüft |
-| 100 | 53 | **shield.one** | halber Sinn, 9 Z., Domain fließt, Favoriten-Endung, ungeprüft |
+| 👑 | 101 | **oklog.now** | Login+sicher, 8 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 2 | 101 | **okkey.now** | Login+sicher, 8 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 3 | 98 | **oksign.now** | Login+sicher, 9 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 4 | 98 | **oksign.one** | Login+sicher, 9 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 5 | 98 | **oklog.here** | Login+sicher, 9 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 6 | 98 | **okpass.now** | Login+sicher, 9 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 7 | 98 | **okkey.here** | Login+sicher, 9 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 8 | 95 | **oklogin.one** | Login+sicher, 10 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 9 | 95 | **oksign.here** | Login+sicher, 10 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 10 | 95 | **logsafe.now** | Login+sicher, 10 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 11 | 95 | **keysafe.one** | Login+sicher, 10 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 12 | 95 | **logsure.one** | Login+sicher, 10 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 13 | 95 | **surekey.one** | Login+sicher, 10 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 14 | 95 | **safelog.now** | Login+sicher, 10 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 15 | 95 | **safekey.now** | Login+sicher, 10 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 16 | 95 | **keysafe.now** | Login+sicher, 10 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 17 | 95 | **surelog.now** | Login+sicher, 10 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 18 | 95 | **logsure.now** | Login+sicher, 10 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 19 | 95 | **surekey.now** | Login+sicher, 10 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 20 | 95 | **oklogin.now** | Login+sicher, 10 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 21 | 95 | **okpass.here** | Login+sicher, 10 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 22 | 95 | **okaylog.now** | Login+sicher, 10 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 23 | 92 | **safelog.here** | Login+sicher, 11 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 24 | 92 | **surelog.here** | Login+sicher, 11 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 25 | 92 | **signsafe.now** | Login+sicher, 11 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 26 | 92 | **passsafe.one** | Login+sicher, 11 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 27 | 92 | **signsure.one** | Login+sicher, 11 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 28 | 92 | **safesign.now** | Login+sicher, 11 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 29 | 92 | **safepass.now** | Login+sicher, 11 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 30 | 92 | **passsafe.now** | Login+sicher, 11 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 31 | 92 | **safekey.here** | Login+sicher, 11 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 32 | 92 | **suresign.now** | Login+sicher, 11 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 33 | 92 | **signsure.now** | Login+sicher, 11 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 34 | 92 | **surepass.now** | Login+sicher, 11 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 35 | 92 | **passsure.now** | Login+sicher, 11 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 36 | 92 | **surekey.here** | Login+sicher, 11 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 37 | 92 | **trustlog.now** | Login+sicher, 11 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 38 | 92 | **oklogin.here** | Login+sicher, 11 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 39 | 92 | **okaylog.here** | Login+sicher, 11 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 40 | 92 | **passokay.now** | Login+sicher, 11 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 41 | 92 | **guardlog.now** | Login+sicher, 11 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 42 | 92 | **keyguard.now** | Login+sicher, 11 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 43 | 92 | **vaultlog.now** | Login+sicher, 11 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 44 | 91 | **oksign.in** | Login+sicher, 8 Z., Domain fließt, kaufbar ✅ |
+| 45 | 91 | **okpass.ai** | Login+sicher, 8 Z., Domain fließt, kaufbar ✅ |
+| 46 | 91 | **okpass.io** | Login+sicher, 8 Z., Domain fließt, kaufbar ✅ |
+| 47 | 90 | **safelogin.one** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 48 | 90 | **loginsafe.one** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 49 | 90 | **surelogin.one** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 50 | 90 | **safelogin.now** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 51 | 90 | **surelogin.now** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 52 | 90 | **trustlog.here** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 53 | 90 | **securekey.one** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 54 | 90 | **trustsign.one** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 55 | 90 | **loginsafe.now** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 56 | 90 | **safesign.here** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 57 | 90 | **safepass.here** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 58 | 90 | **suresign.here** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 59 | 90 | **surepass.here** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 60 | 90 | **trustsign.now** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 61 | 90 | **securelog.now** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 62 | 90 | **securekey.now** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 63 | 90 | **guardlog.here** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 64 | 90 | **signguard.now** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 65 | 90 | **passguard.now** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 66 | 90 | **vaultlog.here** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 67 | 90 | **signvault.now** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 68 | 90 | **passvault.now** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 69 | 90 | **shieldlog.now** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 70 | 90 | **clearsign.now** | Login+sicher, 12 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 71 | 90 | **trustlogin.one** | Login+sicher, 13 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 72 | 90 | **safesignin.one** | Login+sicher, 13 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 73 | 90 | **safelogin.here** | Login+sicher, 13 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 74 | 90 | **safesignin.now** | Login+sicher, 13 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 75 | 90 | **surelogin.here** | Login+sicher, 13 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 76 | 90 | **trustlogin.now** | Login+sicher, 13 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 77 | 90 | **trustsign.here** | Login+sicher, 13 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 78 | 90 | **securelog.here** | Login+sicher, 13 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 79 | 90 | **securesign.now** | Login+sicher, 13 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 80 | 90 | **securekey.here** | Login+sicher, 13 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 81 | 90 | **loginguard.now** | Login+sicher, 13 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 82 | 90 | **loginvault.now** | Login+sicher, 13 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 83 | 90 | **shieldlog.here** | Login+sicher, 13 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 84 | 90 | **clearsign.here** | Login+sicher, 13 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 85 | 90 | **securelogin.one** | Login+sicher, 14 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 86 | 90 | **safesignin.here** | Login+sicher, 14 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 87 | 90 | **trustlogin.here** | Login+sicher, 14 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 88 | 90 | **securelogin.now** | Login+sicher, 14 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 89 | 90 | **securesign.here** | Login+sicher, 14 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 90 | 90 | **loginshield.now** | Login+sicher, 14 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 91 | 90 | **securelogin.here** | Login+sicher, 15 Z., Domain fließt, Favoriten-Endung, kaufbar ✅ |
+| 92 | 88 | **surelog.in** | Login+sicher, 9 Z., Domain fließt, kaufbar ✅ |
+| 93 | 88 | **okaylog.in** | Login+sicher, 9 Z., Domain fließt, kaufbar ✅ |
+| 94 | 88 | **surelog.me** | Login+sicher, 9 Z., Domain fließt, kaufbar ✅ |
+| 95 | 88 | **logsafe.ac** | Login+sicher, 9 Z., Domain fließt, kaufbar ✅ |
+| 96 | 88 | **logsafe.me** | Login+sicher, 9 Z., Domain fließt, kaufbar ✅ |
+| 97 | 85 | **trustlog.in** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
+| 98 | 85 | **saferlog.in** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
+| 99 | 85 | **guardlog.in** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
+| 100 | 85 | **vaultlog.in** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
