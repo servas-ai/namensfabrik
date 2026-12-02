@@ -12,7 +12,7 @@ Du erfindest Namen + Domain für **AccessOne = nur ein sicherer Login**.
 7. Kein schlechter Beiklang (keylog = Keylogger).
 
 ## Endungen (Bedeutung)
-**Operator-Favoriten: .uno · .here · .now · .one** (plus .in). Nicht verwenden: .you .online .plus .live .direct .fyi .support .host.
+**Operator-Favoriten: .you · .uno · .here · .now · .one** (plus .in). Nicht verwenden: .online .plus .live .direct .fyi .support .host.
 **Verboten: .keys** (keine echte ICANN-Endung, nur Handshake/Blockchain – im normalen Internet nicht erreichbar).
 **Verboten: .id** (Indonesien, nur mit indonesischem Ausweis registrierbar) – Namecheap zeigt sie fälschlich als frei.
 
