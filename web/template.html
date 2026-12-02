@@ -457,8 +457,8 @@ const TAGS=[
  {k:'flow',i:'wand-sparkles',l:'Domain fließt',fn:n=>flows(n).some(h=>free(h.d))},
  {k:'comf',i:'badge-check',l:'.com frei',fn:n=>free(n+'.com')},
  {k:'dach',i:'map',l:'.at oder .de frei',fn:n=>free(n+'.at')||free(n+'.de')},
- {k:'s7',i:'ruler',l:'≤7 Zeichen',fn:n=>n.length<=7},
- {k:'login',i:'log-in',l:'Sicherer Login',fn:n=>/(login|logon|signin|sign|log|pass|auth|anmelde)/.test(n)&&/(safe|secure|trust|guard|vault|shield|lock|sicher|wache|sure|key|pass|clear|ok)/.test(n)},
+ {k:'s7',i:'ruler',l:'Kurz ≤9',fn:n=>(flows(n)[0]?.d||n).replace('.','').length<=9},
+ {k:'login',i:'log-in',l:'Sicherer Login',fn:n=>(FLM.get(n)==='in'||/^(lock|safe|sure|key|trust|pass)(in|id)/.test(n))||/(login|logon|signin|sign|log|pass|auth|anmelde)/.test(n)&&/(safe|secure|trust|guard|vault|shield|lock|sicher|wache|sure|key|pass|clear|ok)/.test(n)},
  {k:'sec',i:'shield-check',l:'Sicherheit',fn:n=>mean(n).parts.some(k=>(MO[k]||[])[2]==='sec')},
  {k:'conn',i:'plug-zap',l:'Verbindung',fn:n=>mean(n).parts.some(k=>(MO[k]||[])[2]==='conn')},
  {k:'flowd',i:'workflow',l:'Ablauf',fn:n=>mean(n).parts.some(k=>(MO[k]||[])[2]==='flow')},
@@ -469,7 +469,7 @@ const TAGS=[
  {k:'chat',i:'history',l:'Aus Chat',fn:n=>BASE.includes(n)},
  {k:'g2',i:'award',l:'Note ≤ 2,0',fn:n=>score(n).grade<=2}];
 const PRESETS=[{k:'p9',l:'Login-Fokus',i:'log-in',set:{reg:1,login:1}},{k:'p7',l:'Registrierbar',i:'shield-check',set:{reg:1}},{k:'p8',l:'Geprüft frei',i:'badge-check',set:{vok:1}},{k:'p1',l:'Beste Note',i:'award',set:{sense:1}},{k:'p2',l:'Domain fließt',i:'wand-sparkles',set:{flow:1}},{k:'p3',l:'DACH zuerst',i:'map',set:{dach:1,sense:1}},{k:'p4',l:'.com frei',i:'badge-check',set:{comf:1}},{k:'p5',l:'Kurz ≤7',i:'ruler',set:{s7:1,sense:1}},{k:'p6',l:'Ohne Deutsch-Teil',i:'globe',set:{german:-1,sense:1}},{k:'p0',l:'Alles',i:'rotate-ccw',set:{}}];
-let TS=JSON.parse(localStorage.getItem('ts13')||'{"flow":1,"login":1}'),PRESET=localStorage.getItem('pre13')||null;
+let TS=JSON.parse(localStorage.getItem('ts14')||'{"flow":1,"login":1,"s7":1}'),PRESET=localStorage.getItem('pre13')||null;
 
 const okp=t=>PR[t]&&PR[t].reg!=null&&PR[t].renew!=null&&isFinite(PR[t].reg);
 const tot=t=>okp(t)?PR[t].reg+PR[t].renew:null;
@@ -563,7 +563,7 @@ $('grid').addEventListener('mouseover',e=>{clearTimeout(closeT);const el=e.targe
 let closeT;const closePop=()=>{pop.classList.remove('on');hov=null;$('grid').classList.remove('dim');document.querySelectorAll('.t.hv').forEach(x=>x.classList.remove('hv'))};
 $('grid').addEventListener('mouseleave',()=>{closeT=setTimeout(closePop,250)});pop.addEventListener('mouseenter',()=>clearTimeout(closeT));pop.addEventListener('mouseleave',()=>{closeT=setTimeout(closePop,150)});
 addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
-const save=()=>{localStorage.setItem('ts13',JSON.stringify(TS));localStorage.setItem('tl13',JSON.stringify([...TL]));localStorage.setItem('prods10',JSON.stringify([...PRODS]));localStorage.setItem('src13',JSON.stringify([...SRCS]));localStorage.setItem('pre13',PRESET||'')};
+const save=()=>{localStorage.setItem('ts14',JSON.stringify(TS));localStorage.setItem('tl13',JSON.stringify([...TL]));localStorage.setItem('prods10',JSON.stringify([...PRODS]));localStorage.setItem('src13',JSON.stringify([...SRCS]));localStorage.setItem('pre13',PRESET||'')};
 document.addEventListener('click',e=>{if(e.target.closest('#mnT')){const b=e.target.closest('#mnT');document.body.classList.toggle('nomn');b.classList.toggle('on');return}const el=e.target.closest('[data-src],[data-prod],[data-pre],[data-tl],[data-tag],[data-sort],[data-n],[data-fav],[data-rm],#more,#cp');if(!el)return;const d=el.dataset;
  if(d.prod){PRODS.has(d.prod)&&PRODS.size>1?PRODS.delete(d.prod):PRODS.add(d.prod)}else if(d.src){SRCS.has(d.src)&&SRCS.size>1?SRCS.delete(d.src):SRCS.add(d.src)}else if(d.pre){PRESET=d.pre;TS={...PRESETS.find(p=>p.k===d.pre).set}}else if(d.tl){TL.has(d.tl)?TL.delete(d.tl):TL.add(d.tl)}
  else if(d.tag){TS[d.tag]=TS[d.tag]==1?-1:TS[d.tag]==-1?0:1;PRESET=null}else if(d.sort)SORT=d.sort;
