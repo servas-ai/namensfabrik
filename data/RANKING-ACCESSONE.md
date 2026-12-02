@@ -11,62 +11,62 @@ Punkte: Sinn Login+sicher 40 · Kürze 20 · Domain fließt 15 · kaufbar 20 (Pr
 | 5 | 88 | **okaylog.in** | Login+sicher, 9 Z., Domain fließt, kaufbar ✅ |
 | 6 | 88 | **surelog.me** | Login+sicher, 9 Z., Domain fließt, kaufbar ✅ |
 | 7 | 88 | **logsafe.ac** | Login+sicher, 9 Z., Domain fließt, kaufbar ✅ |
-| 8 | 85 | **trustlog.in** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
-| 9 | 85 | **saferlog.in** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
-| 10 | 85 | **guardlog.in** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
-| 11 | 85 | **vaultlog.in** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
-| 12 | 85 | **trustlog.me** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
-| 13 | 85 | **surepass.to** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
-| 14 | 85 | **signsafe.to** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
-| 15 | 85 | **signsafe.ac** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
-| 16 | 85 | **signsafe.sh** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
-| 17 | 85 | **passsafe.io** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
-| 18 | 85 | **signsure.io** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
-| 19 | 82 | **shieldlog.in** | Login+sicher, 11 Z., Domain fließt, kaufbar ✅ |
-| 20 | 82 | **loginsafe.is** | Login+sicher, 11 Z., Domain fließt, kaufbar ✅ |
-| 21 | 82 | **safelogin.so** | Login+sicher, 11 Z., Domain fließt, kaufbar ✅ |
-| 22 | 80 | **safelogin.one** | Login+sicher, 12 Z., Domain fließt, kaufbar ✅ |
-| 23 | 80 | **loginsafe.one** | Login+sicher, 12 Z., Domain fließt, kaufbar ✅ |
-| 24 | 80 | **safelogin.app** | Login+sicher, 12 Z., Domain fließt, kaufbar ✅ |
-| 25 | 80 | **loginsafe.app** | Login+sicher, 12 Z., Domain fließt, kaufbar ✅ |
-| 26 | 80 | **loginguard.ai** | Login+sicher, 12 Z., Domain fließt, kaufbar ✅ |
-| 27 | 80 | **loginvault.ai** | Login+sicher, 12 Z., Domain fließt, kaufbar ✅ |
-| 28 | 80 | **trustlogin.one** | Login+sicher, 13 Z., Domain fließt, kaufbar ✅ |
-| 29 | 80 | **trustlogin.app** | Login+sicher, 13 Z., Domain fließt, kaufbar ✅ |
-| 30 | 80 | **securelogin.one** | Login+sicher, 14 Z., Domain fließt, kaufbar ✅ |
-| 31 | 74 | **oklog.in** | Login+sicher, 7 Z., Domain fließt, ungeprüft |
-| 32 | 72 | **sure.ac** | halber Sinn, 6 Z., Domain fließt, kaufbar ✅ |
-| 33 | 68 | **locklog.in** | Login+sicher, 9 Z., Domain fließt, ungeprüft |
-| 34 | 68 | **keylock.me** | Login+sicher, 9 Z., Domain fließt, ungeprüft |
-| 35 | 68 | **keysafe.me** | Login+sicher, 9 Z., Domain fließt, ungeprüft |
-| 36 | 68 | **keysure.me** | Login+sicher, 9 Z., Domain fließt, ungeprüft |
-| 37 | 68 | **lockkey.in** | Login+sicher, 9 Z., Domain fließt, ungeprüft |
-| 38 | 68 | **lockkey.me** | Login+sicher, 9 Z., Domain fließt, ungeprüft |
-| 39 | 68 | **safekey.in** | Login+sicher, 9 Z., Domain fließt, ungeprüft |
-| 40 | 68 | **logsafe.me** | Login+sicher, 9 Z., Domain fließt, ungeprüft |
-| 41 | 66 | **lock.team** | halber Sinn, 8 Z., Domain fließt, kaufbar ✅ |
-| 42 | 66 | **keyin.app** | halber Sinn, 8 Z., Domain fließt, kaufbar ✅ |
-| 43 | 65 | **safesign.me** | Login+sicher, 10 Z., Domain fließt, ungeprüft |
-| 44 | 65 | **safelog.app** | Login+sicher, 10 Z., Domain fließt, ungeprüft |
-| 45 | 65 | **logsafe.one** | Login+sicher, 10 Z., Domain fließt, ungeprüft |
-| 46 | 65 | **oklogin.one** | Login+sicher, 10 Z., Domain fließt, ungeprüft |
-| 47 | 65 | **signsafe.me** | Login+sicher, 10 Z., Domain fließt, ungeprüft |
-| 48 | 62 | **safelogin.ai** | Login+sicher, 11 Z., Domain fließt, ungeprüft |
-| 49 | 62 | **signguard.ai** | Login+sicher, 11 Z., Domain fließt, ungeprüft |
-| 50 | 62 | **passguard.ai** | Login+sicher, 11 Z., Domain fließt, ungeprüft |
-| 51 | 62 | **authguard.ai** | Login+sicher, 11 Z., Domain fließt, ungeprüft |
-| 52 | 60 | **signin.team** | halber Sinn, 10 Z., Domain fließt, kaufbar ✅ |
-| 53 | 60 | **signin.zone** | halber Sinn, 10 Z., Domain fließt, kaufbar ✅ |
-| 54 | 60 | **safelyin.in** | halber Sinn, 10 Z., Domain fließt, kaufbar ✅ |
-| 55 | 60 | **keepsafe.in** | halber Sinn, 10 Z., Domain fließt, kaufbar ✅ |
-| 56 | 60 | **safelogin.pro** | Login+sicher, 12 Z., Domain fließt, ungeprüft |
-| 57 | 60 | **surelogin.one** | Login+sicher, 12 Z., Domain fließt, ungeprüft |
-| 58 | 60 | **safesignin.one** | Login+sicher, 13 Z., Domain fließt, ungeprüft |
+| 8 | 88 | **logsafe.me** | Login+sicher, 9 Z., Domain fließt, kaufbar ✅ |
+| 9 | 85 | **trustlog.in** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
+| 10 | 85 | **saferlog.in** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
+| 11 | 85 | **guardlog.in** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
+| 12 | 85 | **vaultlog.in** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
+| 13 | 85 | **trustlog.me** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
+| 14 | 85 | **surepass.to** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
+| 15 | 85 | **signsafe.to** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
+| 16 | 85 | **signsafe.ac** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
+| 17 | 85 | **signsafe.sh** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
+| 18 | 85 | **passsafe.io** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
+| 19 | 85 | **signsure.io** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
+| 20 | 85 | **oklogin.one** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
+| 21 | 85 | **signsafe.me** | Login+sicher, 10 Z., Domain fließt, kaufbar ✅ |
+| 22 | 82 | **shieldlog.in** | Login+sicher, 11 Z., Domain fließt, kaufbar ✅ |
+| 23 | 82 | **loginsafe.is** | Login+sicher, 11 Z., Domain fließt, kaufbar ✅ |
+| 24 | 82 | **safelogin.so** | Login+sicher, 11 Z., Domain fließt, kaufbar ✅ |
+| 25 | 80 | **safelogin.one** | Login+sicher, 12 Z., Domain fließt, kaufbar ✅ |
+| 26 | 80 | **loginsafe.one** | Login+sicher, 12 Z., Domain fließt, kaufbar ✅ |
+| 27 | 80 | **safelogin.app** | Login+sicher, 12 Z., Domain fließt, kaufbar ✅ |
+| 28 | 80 | **loginsafe.app** | Login+sicher, 12 Z., Domain fließt, kaufbar ✅ |
+| 29 | 80 | **loginguard.ai** | Login+sicher, 12 Z., Domain fließt, kaufbar ✅ |
+| 30 | 80 | **loginvault.ai** | Login+sicher, 12 Z., Domain fließt, kaufbar ✅ |
+| 31 | 80 | **surelogin.one** | Login+sicher, 12 Z., Domain fließt, kaufbar ✅ |
+| 32 | 80 | **trustlogin.one** | Login+sicher, 13 Z., Domain fließt, kaufbar ✅ |
+| 33 | 80 | **trustlogin.app** | Login+sicher, 13 Z., Domain fließt, kaufbar ✅ |
+| 34 | 80 | **safesignin.one** | Login+sicher, 13 Z., Domain fließt, kaufbar ✅ |
+| 35 | 80 | **securelogin.one** | Login+sicher, 14 Z., Domain fließt, kaufbar ✅ |
+| 36 | 74 | **oklog.in** | Login+sicher, 7 Z., Domain fließt, ungeprüft |
+| 37 | 72 | **sure.ac** | halber Sinn, 6 Z., Domain fließt, kaufbar ✅ |
+| 38 | 68 | **locklog.in** | Login+sicher, 9 Z., Domain fließt, ungeprüft |
+| 39 | 68 | **keylock.me** | Login+sicher, 9 Z., Domain fließt, ungeprüft |
+| 40 | 68 | **keysafe.me** | Login+sicher, 9 Z., Domain fließt, ungeprüft |
+| 41 | 68 | **keysure.me** | Login+sicher, 9 Z., Domain fließt, ungeprüft |
+| 42 | 68 | **lockkey.in** | Login+sicher, 9 Z., Domain fließt, ungeprüft |
+| 43 | 68 | **lockkey.me** | Login+sicher, 9 Z., Domain fließt, ungeprüft |
+| 44 | 68 | **safekey.in** | Login+sicher, 9 Z., Domain fließt, ungeprüft |
+| 45 | 66 | **lock.team** | halber Sinn, 8 Z., Domain fließt, kaufbar ✅ |
+| 46 | 66 | **keyin.app** | halber Sinn, 8 Z., Domain fließt, kaufbar ✅ |
+| 47 | 65 | **safesign.me** | Login+sicher, 10 Z., Domain fließt, ungeprüft |
+| 48 | 65 | **safelog.app** | Login+sicher, 10 Z., Domain fließt, ungeprüft |
+| 49 | 65 | **logsafe.one** | Login+sicher, 10 Z., Domain fließt, ungeprüft |
+| 50 | 62 | **safelogin.ai** | Login+sicher, 11 Z., Domain fließt, ungeprüft |
+| 51 | 62 | **signguard.ai** | Login+sicher, 11 Z., Domain fließt, ungeprüft |
+| 52 | 62 | **passguard.ai** | Login+sicher, 11 Z., Domain fließt, ungeprüft |
+| 53 | 62 | **authguard.ai** | Login+sicher, 11 Z., Domain fließt, ungeprüft |
+| 54 | 60 | **signin.team** | halber Sinn, 10 Z., Domain fließt, kaufbar ✅ |
+| 55 | 60 | **signin.zone** | halber Sinn, 10 Z., Domain fließt, kaufbar ✅ |
+| 56 | 60 | **safelyin.in** | halber Sinn, 10 Z., Domain fließt, kaufbar ✅ |
+| 57 | 60 | **keepsafe.in** | halber Sinn, 10 Z., Domain fließt, kaufbar ✅ |
+| 58 | 60 | **safelogin.pro** | Login+sicher, 12 Z., Domain fließt, ungeprüft |
 | 59 | 57 | **onelogin.one** | halber Sinn, 11 Z., Domain fließt, kaufbar ✅ |
 | 60 | 57 | **trustsafe.is** | halber Sinn, 11 Z., Domain fließt, kaufbar ✅ |
-| 61 | 56 | **oklog.com** | Login+sicher, 8 Z., ungeprüft |
-| 62 | 55 | **key.ai** | halber Sinn, 5 Z., Domain fließt, ungeprüft |
-| 63 | 55 | **log.me** | halber Sinn, 5 Z., Domain fließt, ungeprüft |
+| 61 | 55 | **key.ai** | halber Sinn, 5 Z., Domain fließt, ungeprüft |
+| 62 | 55 | **log.me** | halber Sinn, 5 Z., Domain fließt, ungeprüft |
+| 63 | 55 | **truelogin.one** | halber Sinn, 12 Z., Domain fließt, kaufbar ✅ |
 | 64 | 54 | **abbot.sh** | 7 Z., Domain fließt, kaufbar ✅ |
 | 65 | 54 | **norse.sh** | 7 Z., Domain fließt, kaufbar ✅ |
 | 66 | 53 | **authok.com** | Login+sicher, 9 Z., ungeprüft |
