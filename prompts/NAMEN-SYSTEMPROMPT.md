@@ -12,12 +12,13 @@ Du erfindest Namen + Domain für **AccessOne = nur ein sicherer Login**.
 7. Kein schlechter Beiklang (keylog = Keylogger).
 
 ## Endungen (Bedeutung)
-**Operator-Favoriten: .here · .now · .one** (plus .in). Nicht verwenden: .you .online .plus .live .direct .fyi .support .host.
+**Operator-Favoriten: .uno · .here · .now · .one** (plus .in). Nicht verwenden: .you .online .plus .live .direct .fyi .support .host.
 **Verboten: .keys** (keine echte ICANN-Endung, nur Handshake/Blockchain – im normalen Internet nicht erreichbar).
 **Verboten: .id** (Indonesien, nur mit indonesischem Ausweis registrierbar) – Namecheap zeigt sie fälschlich als frei.
 
 | Endung | Wirkung | Beispiel |
 |---|---|---|
+| .uno | „uno“ = eins, wie AccessOne ⭐ | access.uno, login.uno |
 | .in | „log in“, „sign in“ ⭐ | surelog.in, trustlog.in |
 | .me | „log me in“ | signin.me |
 | .one | ein Login für alles | safelogin.one |

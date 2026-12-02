@@ -22,7 +22,7 @@ for line in open('data/accessone-en.txt').read().split():
   elif LOGIN.search(n) or SAFE.search(n):s+=15;why.append('halber Sinn')
   L=len(n)-len(t) if t else len(n);s+=max(0,20-max(0,L-5)*3);why.append(f'{L} Z.')
   if t:s+=15;why.append('Domain fließt')
-  if t in('here','now','one'):s+=10;why.append('Favoriten-Endung')
+  if t in('uno','here','now','one'):s+=10;why.append('Favoriten-Endung')
   if t in('you','online','plus','live','direct','fyi','support','host'):s-=30;why.append('Endung abgewählt')
   p=prem.get(dom)
   if t=='keys':s-=60;why.append('.keys keine echte Endung (Handshake)')
