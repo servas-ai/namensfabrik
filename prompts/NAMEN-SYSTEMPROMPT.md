@@ -32,3 +32,18 @@ surelog.in · trustlog.in · oksign.in · safelogin.id · loginsafe.id · keysaf
 ## Ausgabe (eine Zeile je Name, nichts anderes)
 `<name ohne Punkt>|<tld>` wenn die Domain ins Wort fließt (`surelogin|in` → surelog.in), sonst `<name>` (= .com).
 Kleinbuchstaben a–z, keine Dubletten zu `data/accessone-en.txt`.
+
+## Wohin mit den Namen (Commit-Weg)
+Repo: `github.com/servas-ai/namensfabrik` (Spiegel `fintaro-ai/namensfabrik`), Branch `main`.
+1. Namen **ans Ende** von `data/accessone-en.txt` anhängen (Format oben, eine Zeile je Name). Andere Dateien nicht anfassen.
+2. Prüfen: `sort data/accessone-en.txt | uniq -d` muss leer sein.
+3. Committen + pushen:
+   ```
+   git add data/accessone-en.txt
+   git commit -m "feat: <N> AccessOne-Namen (<Thema>)"
+   git pull --rebase && git push origin main && git push fintaro main
+   ```
+4. Live schalten (nur mit VM-Zugang): `./deploy.sh`, danach Namen in 300er-Blöcken prüfen lassen:
+   `ssh vm-namefab 'curl -s -XPOST -H content-type:application/json --data @- 127.0.0.1:8090/api/brandq' < block.json` mit `{"names":["surelogin", …]}`.
+5. Ohne VM-Zugang: nur Schritt 1–3, der Operator/Manager deployt.
+Nichts kaufen, keine Domains registrieren.
